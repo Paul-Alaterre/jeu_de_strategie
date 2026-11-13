@@ -4,6 +4,36 @@
 ---
 classDiagram
     direction TB
+    
+    namespace utils {
+    
+        class ModeleEcoutable{
+        <<interface>>
+        void ajouterEcouteur(EcouteurModele e)
+        void retraitEcouteur(EcouteurModele e)
+        }
+        
+        class AbstractModeleEcoutable{
+        <<absract>>
+        List~EcouteurModele~ ecouteurs
+        #void fireChangement()
+        }
+        
+        class EcouteurModele{
+        <<interface>>
+        void modeleMiseAJour(Object source)
+        }
+        
+        
+    }
+    
+    ModeleEcoutable <|.. AbstractModeleEcoutable
+    AbstractModeleEcoutable -- "*" EcouteurModele
+    
+    
+    
+    
+    
   
     class ConfigJeu{
 		int degatsMine
@@ -16,10 +46,11 @@ classDiagram
   
     class Jeu{
 		Combattant[] joueurs
-		File~Combattant~ combattantsVivants
+		Itterator~Combattant~ combattantsVivants
+        Combattant courrant
 		Grille plateau
 		bool estFini()
-		void tourDeJeu()
+		void tour(Combattant courrant, Action a)
 		void init()
     }
      
@@ -88,6 +119,19 @@ classDiagram
   
 	class PasserLeTour{
 	}
+    
+    
+    
+    
+    
+    class TourDeCombattant{
+        Combattant c
+        Action a
+        void jouer()
+    }
+    
+    
+    
   
 	class Ordre{
         ALEATOIRE
@@ -132,6 +176,7 @@ classDiagram
     Element <|-- Mur
     Element <|-- Mine
     Element <|-- PastilleEnergie
+    Jeu --|> AbstractModeleEcoutable
   
 	Mine <|-- Bombe
   
@@ -152,4 +197,7 @@ classDiagram
 	Element "*" -- "1" Grille
 	Direction "1" -- Tirer
 	Orientation "1" -- Deplacement
+    TourDeCombattant -- "1" Combattant
+    TourDeCombattant -- "1" Action
+    Jeu ..> TourDeCombattant
 ```
