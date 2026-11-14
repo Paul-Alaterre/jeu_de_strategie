@@ -5,7 +5,7 @@
 package utils.observer;
 
 /**
- *
+ * Interface pour un ecouteur modèle.
  * @author kakanou251@CAMPUS
  */
 public interface EcouteurModele {

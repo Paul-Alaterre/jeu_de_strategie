@@ -5,9 +5,21 @@
 package utils.observer;
 
 /**
- *
+ * Interface d'un modèle écoutable.
  * @author kakanou251@CAMPUS
  */
 public interface ModeleEcoutable {
     
+     /**
+     * Ajoute un écouteur 
+     * @param e un écouteur
+     */
+    public void ajoutEcouteur(EcouteurModele e);
+
+    /**
+     * Supprime un écouteur.
+     * 
+     * @param e un écouteur
+     */
+    public void retraitEcouteur(EcouteurModele e);
 }
