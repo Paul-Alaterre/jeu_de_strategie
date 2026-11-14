@@ -20,6 +20,18 @@ public class Grille {
         this.taille = taille;
         this.elements = elements;
     }
+
+    public Element[][] getElements() {
+        return elements;
+    }
+    
+    public Element getElement(int x, int y) {
+        return this.elements[x][y];
+    }
+    
+    public void setElement(int x, int y, Element element) {
+        this.elements[x][y] = element;
+    }
     
     
 }

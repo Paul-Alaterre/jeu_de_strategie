@@ -10,4 +10,14 @@ package model;
  */
 public class Combattant {
     
+    private String nom;
+    private int energie;
+    private int minesRestantes;
+    private int bombesRestantes;
+    private int tirsRestants;
+    private boolean proteger;
+    private Statut etat;
+    
+    
+    
 }
