@@ -8,11 +8,16 @@ package model;
  *
  * @author kakanou251@CAMPUS
  */
-public class Deplacement {
+public class Deplacement implements Action{
     private Orientation orientaiton;
 
     public Deplacement(Orientation orientaiton) {
         this.orientaiton = orientaiton;
+    }
+
+    @Override
+    public void declancher() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
     

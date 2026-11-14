@@ -9,6 +9,6 @@ package model;
  * @author kakanou251@CAMPUS
  */
 public enum Ordre {
-    TOUS,
-    PROPRIETAIRE
+    ALEATOIRE,
+    ORDONNEE
 }

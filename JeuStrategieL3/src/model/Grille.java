@@ -32,6 +32,11 @@ public class Grille {
     public void setElement(int x, int y, Element element) {
         this.elements[x][y] = element;
     }
+
+    public int getTaille() {
+        return taille;
+    }
+    
     
     
 }

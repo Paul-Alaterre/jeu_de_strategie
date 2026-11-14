@@ -8,11 +8,16 @@ package model;
  *
  * @author kakanou251@CAMPUS
  */
-public class Tirer {
+public class Tirer implements Action{
     Direction direction;
 
     public Tirer(Direction direction) {
         this.direction = direction;
+    }
+
+    @Override
+    public void declancher() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
     

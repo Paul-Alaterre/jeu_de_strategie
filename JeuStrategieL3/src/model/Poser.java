@@ -8,6 +8,21 @@ package model;
  *
  * @author kakanou251@CAMPUS
  */
-public class Poser {
+public class Poser implements Action {
+    
+    private Orientation orientation;
+    private Explosif explosif;
+
+    public Poser(Orientation orientation, Explosif explosif) {
+        this.orientation = orientation;
+        this.explosif = explosif;
+    }    
+
+    @Override
+    public void declancher() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+    
+    
     
 }

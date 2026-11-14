@@ -8,6 +8,27 @@ package model;
  *
  * @author kakanou251@CAMPUS
  */
-public interface Mine {
+public class Mine extends Element implements Explosif {
+    
+    private Combattant proprietaire;
+    private boolean visibilite;
+
+    public Mine(Combattant proprietaire, boolean visibilite, int x, int y) {
+        super(x, y);
+        this.proprietaire = proprietaire;
+        this.visibilite = visibilite;
+    }
+
+    public Combattant getProprietaire() {
+        return proprietaire;
+    }
+
+    public boolean isVisibilite() {
+        return visibilite;
+    }
+    
+    
+    
+    
     
 }
