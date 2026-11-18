@@ -4,8 +4,6 @@
  */
 package model;
 
-import model.Statut;
-
 /**
  *
  * @author kakanou251@CAMPUS
@@ -20,16 +18,13 @@ public class Combattant {
     private boolean estProtege;
     private Statut etat;
 
-    public Combattant() {
-    }
-
-    public Combattant(String nom, int energie, int minesRestantes, int bombesRestantes, int tirsRestants, boolean proteger, Statut etat) {
+    public Combattant(String nom, int energie, int minesRestantes, int bombesRestantes, int tirsRestants, boolean estProtege, Statut etat) {
         this.nom = nom;
         this.energie = energie;
         this.minesRestantes = minesRestantes;
         this.bombesRestantes = bombesRestantes;
         this.tirsRestants = tirsRestants;
-        this.proteger = proteger;
+        this.estProtege = estProtege;
         this.etat = etat;
     }
 
@@ -74,11 +69,11 @@ public class Combattant {
     }
 
     public boolean isProteger() {
-        return proteger;
+        return estProtege;
     }
 
     public void setProteger(boolean proteger) {
-        this.proteger = proteger;
+        this.estProtege = proteger;
     }
 
     public Statut getEtat() {

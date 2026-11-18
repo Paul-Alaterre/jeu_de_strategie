@@ -10,11 +10,7 @@ package model;
  */
 public class Grille {
     private int taille;
-    
     private Element[][] elements;
-
-    public Grille() {
-    }
 
     public Grille(int taille, Element[][] elements) {
         this.taille = taille;
