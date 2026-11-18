@@ -8,6 +8,10 @@ package model;
  *
  * @author kakanou251@CAMPUS
  */
-public class PastilleEnergie {
-    
+public class PastilleEnergie extends Element{
+    private int quantite;
+    public PastilleEnergie(int x, int y, int q){
+        super(x, y);
+        this.quantite = q;
+    }
 }
