@@ -4,6 +4,9 @@
  */
 package model;
 
+import iterator.Combattants;
+import java.util.*;
+
 /**
  *
  * @author kakanou251@CAMPUS
@@ -63,4 +66,10 @@ public class Jeu {
     
     
     
+    Jeu(ConfigJeu config, Combattant[] joueurs, Grille plateau){
+        this.joueurs = joueurs;
+        this.config = config;
+        this.plateau = plateau;
+        this.vivants = new Combattants(new ArrayList(Arrays.asList(joueurs))); // copie pour garder la liste joueurs qui ont participés des le départ
+    }
 }

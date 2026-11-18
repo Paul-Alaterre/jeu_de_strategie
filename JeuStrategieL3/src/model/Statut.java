@@ -10,5 +10,6 @@ package model;
  * @author kakanou251@CAMPUS
  */
 public enum Statut {
-    
+    VIVANT,
+    MORT
 }
