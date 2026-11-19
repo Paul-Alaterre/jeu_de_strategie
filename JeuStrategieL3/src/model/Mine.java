@@ -27,6 +27,11 @@ public class Mine extends Element implements Explosif {
         return visibilite;
     }
     
+    @Override
+    public String toString(){
+        return "Mine";
+    }
+    
     
     
     
