@@ -4,24 +4,27 @@
  */
 package model;
 
+import iterator.Combattants;
+import java.util.*;
+
 /**
  *
  * @author kakanou251@CAMPUS
  */
 public class Jeu {
     Combattant[] joueurs;
-    //Itterator<Combattant> combattantsVivants;
+    Combattants vivants;
     Combattant courrant;
     Grille plateau;
+    ConfigJeu config;
 
-    public Jeu() {
-    }
-
-    public Jeu(Combattant[] joueurs, Combattant courrant, Grille plateau) {
+    public Jeu(ConfigJeu config, Combattant[] joueurs, Grille plateau){
         this.joueurs = joueurs;
-        this.courrant = courrant;
+        this.config = config;
         this.plateau = plateau;
+        this.vivants = new Combattants(new ArrayList(Arrays.asList(joueurs))); // copie pour garder la liste joueurs qui ont participés des le départ
     }
+
     
     void init() {
         
@@ -58,9 +61,4 @@ public class Jeu {
     public void setPlateau(Grille plateau) {
         this.plateau = plateau;
     }
-	
-    
-    
-    
-    
 }

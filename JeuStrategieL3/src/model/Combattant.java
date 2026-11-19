@@ -15,19 +15,16 @@ public class Combattant {
     private int minesRestantes;
     private int bombesRestantes;
     private int tirsRestants;
-    private boolean proteger;
+    private boolean estProtege;
     private Statut etat;
 
-    public Combattant() {
-    }
-
-    public Combattant(String nom, int energie, int minesRestantes, int bombesRestantes, int tirsRestants, boolean proteger, Statut etat) {
+    public Combattant(String nom, int energie, int minesRestantes, int bombesRestantes, int tirsRestants, boolean estProtege, Statut etat) {
         this.nom = nom;
         this.energie = energie;
         this.minesRestantes = minesRestantes;
         this.bombesRestantes = bombesRestantes;
         this.tirsRestants = tirsRestants;
-        this.proteger = proteger;
+        this.estProtege = estProtege;
         this.etat = etat;
     }
 
@@ -72,11 +69,11 @@ public class Combattant {
     }
 
     public boolean isProteger() {
-        return proteger;
+        return estProtege;
     }
 
     public void setProteger(boolean proteger) {
-        this.proteger = proteger;
+        this.estProtege = proteger;
     }
 
     public Statut getEtat() {
@@ -89,6 +86,19 @@ public class Combattant {
     
     
     
+    public Combattant(String nom, int energie, int nbMines, int nbBombes, int nbTirs){
+        this.nom = nom;
+        this.energie = energie;
+        minesRestantes = nbMines;
+        bombesRestantes = nbBombes;
+        tirsRestants = nbTirs;
+        estProtege = false;
+        etat = Statut.VIVANT;
+    }
     
+    @Override
+    public String toString(){
+        return nom;
+    }
     
 }

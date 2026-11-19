@@ -15,17 +15,19 @@ public class ConfigJeu {
     private int coutBouclier;
     private Ordre ordreDeJeu;
     private Visibilitee visibiliteeExplosifs;
+    private int taillePlateau;
 
     public ConfigJeu() {
     }
 
-    public ConfigJeu(int degatsMine, int coutMine, int coutBombe, int coutBouclier, Ordre ordreDeJeu, Visibilitee visibiliteeExplosifs) {
+    public ConfigJeu(int degatsMine, int coutMine, int coutBombe, int coutBouclier, Ordre ordreDeJeu, Visibilitee visibiliteeExplosifs, int n) {
         this.degatsMine = degatsMine;
         this.coutMine = coutMine;
         this.coutBombe = coutBombe;
         this.coutBouclier = coutBouclier;
         this.ordreDeJeu = ordreDeJeu;
         this.visibiliteeExplosifs = visibiliteeExplosifs;
+        this.taillePlateau = n;
     }
 
     public int getDegatsMine() {
@@ -62,6 +64,10 @@ public class ConfigJeu {
 
     public Ordre getOrdreDeJeu() {
         return ordreDeJeu;
+    }
+    
+    public int getTaillePlateau(){
+        return this.taillePlateau;
     }
 
     public void setOrdreDeJeu(Ordre ordreDeJeu) {
