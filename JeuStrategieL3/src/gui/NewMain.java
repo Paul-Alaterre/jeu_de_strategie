@@ -6,6 +6,7 @@ package gui;
 
 import javax.swing.*;
 import model.*;
+import java.awt.*;
 
 /**
  *
@@ -19,9 +20,15 @@ public class NewMain {
     public static void main(String[] args) {
         // TODO code application logic here
         Grille g = GrilleFactory.creerAleatoire(10);
+        Combattant c = new Combattant("joueur1", 10, 9, 8, 7, false, Statut.VIVANT);
+        
         JFrame frame = new JFrame("Jeu Stratégie");
+        JPanel pane = new JPanel();
+        pane.setLayout(new BoxLayout(pane, BoxLayout.Y_AXIS));
+        pane.add(new VueGrille(g));
+        pane.add(new VueInventaire(c));
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(new VueGrille(g));
+        frame.add(pane);
         frame.pack();
         frame.setVisible(true);
     }

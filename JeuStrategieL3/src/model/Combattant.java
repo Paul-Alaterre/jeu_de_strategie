@@ -68,11 +68,11 @@ public class Combattant {
         this.tirsRestants = tirsRestants;
     }
 
-    public boolean isProteger() {
+    public boolean estProtege() {
         return estProtege;
     }
 
-    public void setProteger(boolean proteger) {
+    public void setProtege(boolean proteger) {
         this.estProtege = proteger;
     }
 
