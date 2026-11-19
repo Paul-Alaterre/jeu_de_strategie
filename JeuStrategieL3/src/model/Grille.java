@@ -8,7 +8,7 @@ package model;
  *
  * @author kakanou251@CAMPUS
  */
-public class Grille {
+public class Grille implements IGrille {
     private int taille;
     
     private Element[][] elements;
