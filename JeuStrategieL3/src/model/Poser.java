@@ -16,7 +16,15 @@ public class Poser implements Action {
     public Poser(Orientation orientation, Explosif explosif) {
         this.orientation = orientation;
         this.explosif = explosif;
-    }    
+    }
+    
+    public Orientation getOrientation(){
+        return orientation;
+    }
+    
+    public Explosif getExplosif(){
+        return explosif;
+    }
 
     @Override
     public void declancher() {

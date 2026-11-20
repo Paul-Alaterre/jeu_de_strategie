@@ -9,10 +9,14 @@ package model;
  * @author kakanou251@CAMPUS
  */
 public class Tirer implements Action{
-    Direction direction;
+    private Direction direction;
 
     public Tirer(Direction direction) {
         this.direction = direction;
+    }
+    
+    public Direction getDirection(){
+        return direction;
     }
 
     @Override

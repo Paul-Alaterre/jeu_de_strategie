@@ -4,10 +4,27 @@
  */
 package gui;
 
+import javax.swing.BoxLayout;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import model.*;
+
 /**
  *
  * @author pawlus
  */
-public class VueActionsPossibles {
+public class VueActionsPossibles extends JScrollPane{
     
+    private Action[] actionsPossibles;
+    
+    public VueActionsPossibles(Action[] actions){
+        actionsPossibles = actions;
+        
+        JPanel pane = new JPanel();
+        pane.setLayout(new BoxLayout(pane, BoxLayout.Y_AXIS));
+        
+        for(Action a : this.actionsPossibles){
+            pane.add(VueActionFactory.creer(a));
+        }
+    }
 }
