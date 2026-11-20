@@ -23,6 +23,7 @@ public class VueGrille extends JPanel {
         taille = grille.getTaille();
         vuesElts = new VueElement[taille][taille];
         setLayout(new GridLayout(taille, taille));
+        setPreferredSize(new Dimension(800, 800));
         
         for (int i=0; i < taille; i++){
             for (int j = 0; j < taille; j++){

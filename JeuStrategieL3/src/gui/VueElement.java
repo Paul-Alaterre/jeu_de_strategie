@@ -19,7 +19,7 @@ public class VueElement extends JPanel{
     public VueElement(Element elt){
         element = elt;
         
-        setPreferredSize(new Dimension(60, 60));
+        //setPreferredSize(new Dimension(60, 60));
         setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
         JLabel txt = new JLabel(elt.toString());
         add(txt, BorderLayout.CENTER);

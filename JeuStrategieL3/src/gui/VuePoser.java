@@ -21,20 +21,28 @@ public class VuePoser extends VueAction{
         switch(p.getOrientation()){
             case Orientation.N :
                 btn = new JButton("↑");
+                break;
             case Orientation.NE :
                 btn = new JButton("↗");
+                break;
             case Orientation.E :
                 btn = new JButton("→");
+                break;
             case Orientation.SE :
                 btn = new JButton("↘");
+                break;
             case Orientation.S :
                 btn = new JButton("↓");
+                break;
             case Orientation.SO :
                 btn = new JButton("↙");
+                break;
             case Orientation.O :
                 btn = new JButton("←");
+                break;
             case Orientation.NO :
                 btn = new JButton("↖");
+                break;
         }
         
         Explosif e = p.getExplosif();

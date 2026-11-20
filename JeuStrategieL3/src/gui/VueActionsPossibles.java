@@ -26,5 +26,6 @@ public class VueActionsPossibles extends JScrollPane{
         for(Action a : this.actionsPossibles){
             pane.add(VueActionFactory.creer(a));
         }
+        setViewportView(pane);
     }
 }
