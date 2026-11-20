@@ -19,6 +19,7 @@ public class Mine extends Element implements Explosif {
         this.visibilite = visibilite;
     }
 
+    @Override
     public Combattant getProprietaire() {
         return proprietaire;
     }
