@@ -19,4 +19,9 @@ public class Vide extends Element {
         super(x, y);
     }
     
+    @Override
+    public String toString(){
+        return "";
+    }
+    
 }

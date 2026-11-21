@@ -10,5 +10,12 @@ package model;
  * @author kakanou251@CAMPUS
  */
 public enum Orientation {
-    
+    N,
+    NE,
+    E,
+    SE,
+    S,
+    SO,
+    O,
+    NO
 }

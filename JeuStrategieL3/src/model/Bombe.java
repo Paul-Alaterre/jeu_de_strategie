@@ -21,6 +21,11 @@ public class Bombe extends Mine {
         return delai;
     }
     
+    @Override
+    public String toString(){
+        return "Bombe";
+    }
+    
     
     
 }

@@ -14,6 +14,10 @@ public class Deplacement implements Action{
     public Deplacement(Orientation orientaiton) {
         this.orientaiton = orientaiton;
     }
+    
+    public Orientation getOrientation(){
+        return orientaiton;
+    }
 
     @Override
     public void declancher() {
