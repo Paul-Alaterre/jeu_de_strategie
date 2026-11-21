@@ -16,4 +16,14 @@ import model.*;
 public abstract class VueAction extends JPanel {
     protected Action action;
     protected JButton btn;
+    
+    
+    
+    VueAction(){
+        btn = new JButton();
+        
+        btn.addActionListener((e) -> {
+            action.declancher();
+        });
+    }
 }

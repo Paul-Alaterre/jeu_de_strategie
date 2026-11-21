@@ -9,5 +9,15 @@ package model;
  * @author kakanou251@CAMPUS
  */
 public class TourDeCombattant {
+    private Action action;
+    private Combattant combattant;
     
+    public TourDeCombattant (Action a, Combattant c){
+        action = a;
+        combattant = c;
+    }
+    
+    public void jouer(){
+        action.declancher();
+    }
 }

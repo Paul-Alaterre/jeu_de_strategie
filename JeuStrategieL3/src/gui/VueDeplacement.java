@@ -9,25 +9,25 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import model.Deplacement;
 import model.Orientation;
-import model.Action;
+import model.*;
 
 /**
  *
  * @author pawlus
  */
 public class VueDeplacement extends VueAction{
-    public VueDeplacement(Deplacement d){
+    public VueDeplacement(Deplacement d, Combattant c){
         action = d;
         
         switch(d.getOrientation()){
-            case N  -> btn = new JButton("↑");
-            case NE -> btn = new JButton("↗");
-            case E  -> btn = new JButton("→");
-            case SE -> btn = new JButton("↘");
-            case S  -> btn = new JButton("↓");
-            case SO -> btn = new JButton("↙");
-            case O  -> btn = new JButton("←");
-            case NO -> btn = new JButton("↖");
+            case N  -> btn.setText("↑");
+            case NE -> btn.setText("↗");
+            case E  -> btn.setText("→");
+            case SE -> btn.setText("↘");
+            case S  -> btn.setText("↓");
+            case SO -> btn.setText("↙");
+            case O  -> btn.setText("←");
+            case NO -> btn.setText("↖");
         }
         
         add(new JLabel("Déplacer"));

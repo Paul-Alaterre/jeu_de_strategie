@@ -12,9 +12,11 @@ import model.*;
  * @author pawlus
  */
 public class VuePasserLeTour extends VueAction{
-    public VuePasserLeTour(PasserLeTour p){
+    public VuePasserLeTour(PasserLeTour p, Combattant c){
         action = p;
-        btn = new JButton("Passer le tour");
+        btn.setText("Passer le tour");
+        
+        
         add(btn);
     }
 }

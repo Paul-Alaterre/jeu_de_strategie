@@ -15,33 +15,33 @@ import model.*;
  */
 public class VuePoser extends VueAction{
     
-    public VuePoser(Poser p){
+    public VuePoser(Poser p, Combattant c){
         action = p;
         
         switch(p.getOrientation()){
             case Orientation.N :
-                btn = new JButton("↑");
+                btn.setText("↑");
                 break;
             case Orientation.NE :
-                btn = new JButton("↗");
+                btn.setText("↗");
                 break;
             case Orientation.E :
-                btn = new JButton("→");
+                btn.setText("→");
                 break;
             case Orientation.SE :
-                btn = new JButton("↘");
+                btn.setText("↘");
                 break;
             case Orientation.S :
-                btn = new JButton("↓");
+                btn.setText("↓");
                 break;
             case Orientation.SO :
-                btn = new JButton("↙");
+                btn.setText("↙");
                 break;
             case Orientation.O :
-                btn = new JButton("←");
+                btn.setText("←");
                 break;
             case Orientation.NO :
-                btn = new JButton("↖");
+                btn.setText("↖");
                 break;
         }
         

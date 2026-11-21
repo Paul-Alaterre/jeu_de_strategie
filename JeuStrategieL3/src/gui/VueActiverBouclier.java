@@ -12,9 +12,10 @@ import model.*;
  * @author pawlus
  */
 public class VueActiverBouclier extends VueAction{
-    public VueActiverBouclier(ActiverBouclier ab){
+    public VueActiverBouclier(ActiverBouclier ab, Combattant c){
         action = ab;
-        btn = new JButton("Activer bouclier");
+        btn.setText("Activer bouclier");
+        
         add(btn);
     }
 }
