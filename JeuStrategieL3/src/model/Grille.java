@@ -4,11 +4,14 @@
  */
 package model;
 
+import utils.observer.AbstractModeleEcoutable;
+import utils.observer.EcouteurModele;
+
 /**
  *
  * @author kakanou251@CAMPUS
  */
-public class Grille implements IGrille {
+public class Grille extends AbstractModeleEcoutable implements IGrille, EcouteurModele {
     private int taille;
     private Element[][] elements;
 
@@ -21,16 +24,25 @@ public class Grille implements IGrille {
         return elements;
     }
     
+    @Override
     public Element getElement(int x, int y) {
         return this.elements[x][y];
     }
     
     public void setElement(int x, int y, Element element) {
         this.elements[x][y] = element;
+        element.ajoutEcouteur(this);
+        fireChangement();
     }
 
+    @Override
     public int getTaille() {
         return taille;
+    }
+
+    @Override
+    public void modeleMisAJour(Object source) {
+        fireChangement();
     }
     
     
