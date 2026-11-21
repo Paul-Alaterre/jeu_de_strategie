@@ -6,12 +6,14 @@ package model;
 
 import iterator.Combattants;
 import java.util.*;
+import utils.observer.AbstractModeleEcoutable;
+import utils.observer.EcouteurModele;
 
 /**
  *
  * @author kakanou251@CAMPUS
  */
-public class Jeu {
+public class Jeu extends AbstractModeleEcoutable implements EcouteurModele {
     Combattant[] joueurs;
     Combattants vivants;
     Combattant courrant;
@@ -60,5 +62,10 @@ public class Jeu {
 
     public void setPlateau(Grille plateau) {
         this.plateau = plateau;
+    }
+
+    @Override
+    public void modeleMisAJour(Object source) {
+        fireChangement();
     }
 }
