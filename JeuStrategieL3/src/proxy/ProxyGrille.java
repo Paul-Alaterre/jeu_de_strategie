@@ -7,32 +7,34 @@ package proxy;
 import model.Combattant;
 import model.Element;
 import model.Explosif;
+import model.Grille;
 import model.IGrille;
 import model.Vide;
+import utils.observer.AbstractModeleEcoutable;
+import utils.observer.EcouteurModele;
 
 /**
  *
  * @author kakanou251@CAMPUS
  */
-public class ProxyGrille implements IGrille{
+public class ProxyGrille extends AbstractModeleEcoutable implements IGrille, EcouteurModele{
     
-    private IGrille grille;
+    private Grille grille;
     private Combattant joueur;
 
-    public ProxyGrille(IGrille grille, Combattant joueur) {
+    public ProxyGrille(Grille grille, Combattant joueur) {
         this.grille = grille;
         this.joueur = joueur;
+        grille.ajoutEcouteur(this);
     }
 
     @Override
     public Element getElement(int x, int y) {
         Element e = grille.getElement(x, y);
         
-        if (e instanceof Explosif) {
-            Combattant proprio = ((Explosif) e).getProprietaire();
-            
-            if (proprio != this.joueur /*ajout visibiliter systeme*/) {
-                return new Vide();
+        if (e instanceof Explosif explosif) {
+            if (!explosif.isVisibilite() && explosif.getProprietaire() != this.joueur) {
+                return new Vide(x, y);
             }
         }
         
@@ -43,6 +45,11 @@ public class ProxyGrille implements IGrille{
     @Override
     public int getTaille() {
         return this.grille.getTaille();
+    }
+
+    @Override
+    public void modeleMisAJour(Object source) {
+        fireChangement();
     }
     
 }

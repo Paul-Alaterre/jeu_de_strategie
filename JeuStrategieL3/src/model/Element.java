@@ -4,11 +4,13 @@
  */
 package model;
 
+import utils.observer.AbstractModeleEcoutable;
+
 /**
  *
  * @author kakanou251@CAMPUS
  */
-public abstract class Element {
+public abstract class Element extends AbstractModeleEcoutable {
     
     private int x;
     private int y;

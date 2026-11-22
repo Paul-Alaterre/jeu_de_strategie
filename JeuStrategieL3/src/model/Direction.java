@@ -9,5 +9,6 @@ package model;
  * @author kakanou251@CAMPUS
  */
 public enum Direction {
-    
+    HORIZONTAL,
+    VERTICAL
 }

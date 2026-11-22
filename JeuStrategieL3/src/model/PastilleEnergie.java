@@ -14,4 +14,13 @@ public class PastilleEnergie extends Element{
         super(x, y);
         this.quantite = q;
     }
+
+    public int getQuantite() {
+        return quantite;
+    }
+    
+    @Override
+    public String toString(){
+        return "Énergie";
+    }
 }
