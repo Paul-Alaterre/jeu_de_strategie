@@ -17,5 +17,25 @@ public enum Orientation {
     S,
     SO,
     O,
-    NO
+    NO;
+
+    public int getDx() {
+        return switch (this) {
+            case N, NE, NO -> -1;
+            case S, SE, SO -> 1;
+            default -> 0;
+        };
+    }
+
+    public int getDy() {
+        return switch (this) {
+            case E, NE, SE -> 1;
+            case O, NO, SO -> -1;
+            default -> 0;
+        };
+    }
+
+    public boolean estCardinale() {
+        return this == N || this == S || this == E || this == O;
+    }
 }

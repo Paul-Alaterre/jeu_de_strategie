@@ -9,77 +9,136 @@ package model;
  * @author kakanou251@CAMPUS
  */
 public class ConfigJeu {
+
+    public static final int TAILLE_PLATEAU_DEFAUT = 10;
+    public static final int ENERGIE_INITIALE_DEFAUT = 100;
+    public static final int DEGATS_MINE_DEFAUT = 20;
+    public static final int DEGATS_BOMBE_DEFAUT = 30;
+    public static final int DEGATS_TIR_DEFAUT = 15;
+    public static final int DELAI_BOMBE_DEFAUT = 3;
+    public static final int PORTEE_TIR_DEFAUT = 3;
+    public static final int COUT_DEPLACEMENT_DEFAUT = 2;
+    public static final int COUT_MINE_DEFAUT = 10;
+    public static final int COUT_BOMBE_DEFAUT = 15;
+    public static final int COUT_BOUCLIER_DEFAUT = 5;
+    public static final int COUT_TIR_DEFAUT = 5;
+    public static final int GAIN_PASTILLE_DEFAUT = 20;
+    public static final Ordre ORDRE_DE_JEU_DEFAUT = Ordre.ORDONNEE;
+    public static final Visibilitee VISIBILITE_EXPLOSIFS_DEFAUT = Visibilitee.PROPRIETAIRE;
+
+    private static ConfigJeu instance;
+
+    private int taillePlateau;
+    private int energieInitiale;
     private int degatsMine;
+    private int degatsBombe;
+    private int degatsTir;
+    private int delaiBombe;
+    private int porteeTir;
+    private int coutDeplacement;
     private int coutMine;
     private int coutBombe;
     private int coutBouclier;
+    private int coutTir;
+    private int gainPastille;
     private Ordre ordreDeJeu;
-    private Visibilitee visibiliteeExplosifs;
-    private int taillePlateau;
+    private Visibilitee visibiliteExplosifs;
 
-    public ConfigJeu() {
+    private ConfigJeu() {
+        reset();
     }
 
-    public ConfigJeu(int degatsMine, int coutMine, int coutBombe, int coutBouclier, Ordre ordreDeJeu, Visibilitee visibiliteeExplosifs, int n) {
-        this.degatsMine = degatsMine;
-        this.coutMine = coutMine;
-        this.coutBombe = coutBombe;
-        this.coutBouclier = coutBouclier;
-        this.ordreDeJeu = ordreDeJeu;
-        this.visibiliteeExplosifs = visibiliteeExplosifs;
-        this.taillePlateau = n;
+    public static ConfigJeu getInstance() {
+        if (instance == null) {
+            instance = new ConfigJeu();
+        }
+        return instance;
+    }
+
+    public final void reset() {
+        this.taillePlateau = TAILLE_PLATEAU_DEFAUT;
+        this.energieInitiale = ENERGIE_INITIALE_DEFAUT;
+        this.degatsMine = DEGATS_MINE_DEFAUT;
+        this.degatsBombe = DEGATS_BOMBE_DEFAUT;
+        this.degatsTir = DEGATS_TIR_DEFAUT;
+        this.delaiBombe = DELAI_BOMBE_DEFAUT;
+        this.porteeTir = PORTEE_TIR_DEFAUT;
+        this.coutDeplacement = COUT_DEPLACEMENT_DEFAUT;
+        this.coutMine = COUT_MINE_DEFAUT;
+        this.coutBombe = COUT_BOMBE_DEFAUT;
+        this.coutBouclier = COUT_BOUCLIER_DEFAUT;
+        this.coutTir = COUT_TIR_DEFAUT;
+        this.gainPastille = GAIN_PASTILLE_DEFAUT;
+        this.ordreDeJeu = ORDRE_DE_JEU_DEFAUT;
+        this.visibiliteExplosifs = VISIBILITE_EXPLOSIFS_DEFAUT;
+    }
+
+    // Getters et setters selon les paramètres modifiables en cours de partie
+    public int getTaillePlateau() {
+        return taillePlateau;
+    }
+
+    public int getEnergieInitiale() {
+        return energieInitiale;
     }
 
     public int getDegatsMine() {
         return degatsMine;
     }
 
-    public void setDegatsMine(int degatsMine) {
-        this.degatsMine = degatsMine;
+    public int getDegatsBombe() {
+        return degatsBombe;
+    }
+
+    public int getDelaiBombe() {
+        return delaiBombe;
+    }
+
+    public int getPorteeTir() {
+        return porteeTir;
+    }
+
+    public int getCoutDeplacement() {
+        return coutDeplacement;
     }
 
     public int getCoutMine() {
         return coutMine;
     }
 
-    public void setCoutMine(int coutMine) {
-        this.coutMine = coutMine;
-    }
-
     public int getCoutBombe() {
         return coutBombe;
-    }
-
-    public void setCoutBombe(int coutBombe) {
-        this.coutBombe = coutBombe;
     }
 
     public int getCoutBouclier() {
         return coutBouclier;
     }
 
-    public void setCoutBouclier(int coutBouclier) {
-        this.coutBouclier = coutBouclier;
+    public int getDegatsTir() {
+        return degatsTir;
+    }
+
+    public int getCoutTir() {
+        return coutTir;
+    }
+
+    public int getGainPastille() {
+        return gainPastille;
     }
 
     public Ordre getOrdreDeJeu() {
         return ordreDeJeu;
-    }
-    
-    public int getTaillePlateau(){
-        return this.taillePlateau;
     }
 
     public void setOrdreDeJeu(Ordre ordreDeJeu) {
         this.ordreDeJeu = ordreDeJeu;
     }
 
-    public Visibilitee getVisibiliteeExplosifs() {
-        return visibiliteeExplosifs;
+    public Visibilitee getVisibiliteExplosifs() {
+        return visibiliteExplosifs;
     }
 
-    public void setVisibiliteeExplosifs(Visibilitee visibiliteeExplosifs) {
-        this.visibiliteeExplosifs = visibiliteeExplosifs;
+    public void setVisibiliteExplosifs(Visibilitee visibiliteExplosifs) {
+        this.visibiliteExplosifs = visibiliteExplosifs;
     }
-    
 }

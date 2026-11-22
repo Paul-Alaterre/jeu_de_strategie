@@ -9,12 +9,16 @@ package model;
  * @author pawlus
  */
 public class ActiverBouclier implements Action {
+    
     public ActiverBouclier(){
         
     }
     
     @Override
-    public void declancher(){
-        
+    public void declancher(Jeu jeu, Combattant combattant){
+        combattant.setEnergie(combattant.getEnergie() - jeu.getConfig().getCoutBouclier());
+        if (combattant.getEtat() == Statut.VIVANT) {
+            combattant.setProtege(true);
+        }
     }
 }

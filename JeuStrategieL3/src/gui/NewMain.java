@@ -5,6 +5,7 @@
 
 package gui;
 
+import factory.GrilleFactory;
 import javax.swing.*;
 import model.*;
 import java.awt.*;
@@ -68,7 +69,7 @@ public class NewMain {
         paneG.add(new VueInventaire(c));
         
         pane.add(paneG);
-        VueActionsPossibles vueActions = new VueActionsPossibles(actions);
+        VueActionsPossibles vueActions = new VueActionsPossibles(actions, c);
         vueActions.setPreferredSize(new Dimension(250, 850));
         pane.add(vueActions);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

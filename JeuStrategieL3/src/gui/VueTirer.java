@@ -9,7 +9,7 @@ import javax.swing.JLabel;
 import javax.swing.JButton;
 import java.awt.event.*;
 import model.Action;
-import model.Direction;
+import model.*;
 import model.Tirer;
 
 /**
@@ -17,15 +17,15 @@ import model.Tirer;
  * @author pawlus
  */
 public class VueTirer extends VueAction{
-    public VueTirer(Tirer t){
+    public VueTirer(Tirer t, Combattant c){
         action = t;
         
         switch(t.getDirection()){
             case Direction.VERTICAL :
-                btn = new JButton("↕");
+                btn.setText("↕");
                 break;
             case Direction.HORIZONTAL : 
-                btn = new JButton("↔");
+                btn.setText("↔");
                 break;
         }
         

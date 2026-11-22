@@ -17,14 +17,14 @@ public class VueActionsPossibles extends JScrollPane{
     
     private Action[] actionsPossibles;
     
-    public VueActionsPossibles(Action[] actions){
+    public VueActionsPossibles(Action[] actions, Combattant c){
         actionsPossibles = actions;
         
         JPanel pane = new JPanel();
         pane.setLayout(new BoxLayout(pane, BoxLayout.Y_AXIS));
         
         for(Action a : this.actionsPossibles){
-            pane.add(VueActionFactory.creer(a));
+            pane.add(VueActionFactory.creer(a, c));
         }
         setViewportView(pane);
     }

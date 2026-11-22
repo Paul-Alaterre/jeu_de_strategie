@@ -32,11 +32,9 @@ public class ProxyGrille extends AbstractModeleEcoutable implements IGrille, Eco
     public Element getElement(int x, int y) {
         Element e = grille.getElement(x, y);
         
-        if (e instanceof Explosif) {
-            Combattant proprio = ((Explosif) e).getProprietaire();
-            
-            if (proprio != this.joueur /*ajout visibiliter systeme*/) {
-                return new Vide();
+        if (e instanceof Explosif explosif) {
+            if (!explosif.isVisibilite() && explosif.getProprietaire() != this.joueur) {
+                return new Vide(x, y);
             }
         }
         
