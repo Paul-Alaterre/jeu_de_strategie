@@ -4,41 +4,53 @@
  */
 package adapter;
 
-import utils.observer.EcouteurModele;
+import iterator.Combattants;
+import javax.swing.table.AbstractTableModel;
 import model.Combattant;
 import model.Statut;
-import iterator.Combattants;
-import java.util.ArrayList;
-import java.util.List;
-import javax.swing.table.AbstractTableModel;
-import javax.swing.event.TableModelListener;
+import utils.observer.EcouteurModele;
+import utils.observer.ModeleEcoutable;
 
 /**
+ * Adaptateur permettant d'afficher l'état des combattants dans une JTable Swing.
+ * Implémente EcouteurModele afin de rafraîchir automatiquement la JTable dès que
+ * le modèle écouté (ex: Jeu ou chaque Combattant) notifie un changement.
  *
  * @author paul-altr
  */
-public class CombattantsAdapter extends AbstractTableModel implements EcouteurModele{
-    List<TableModelListener> ecouteurs = new ArrayList<>();
-    
-    Combattants combattants;
-    
-    public CombattantsAdapter (Combattants combattants){
+public class CombattantsAdapter extends AbstractTableModel implements EcouteurModele {
+
+    private final Combattants combattants;
+
+    public CombattantsAdapter(Combattants combattants) {
         this.combattants = combattants;
+        // On abonne l'adaptateur à chaque combattant pour être notifié de tout changement
+        // d'énergie, de munitions, de bouclier ou de statut
+        for (Combattant c : this.combattants.getCombattantsVivants()) {
+            c.ajoutEcouteur(this);
+        }
     }
-    
+
+    public CombattantsAdapter(Combattants combattants, ModeleEcoutable modele) {
+        this(combattants);
+        if (modele != null) {
+            modele.ajoutEcouteur(this);
+        }
+    }
+
     @Override
     public int getRowCount() {
         return combattants.getCombattantsVivants().size();
     }
-    
+
     @Override
     public int getColumnCount() {
         return 7;
     }
-    
+
     @Override
     public String getColumnName(int columnIndex) {
-        switch(columnIndex){
+        switch (columnIndex) {
             case 0:
                 return "Nom";
             case 1:
@@ -57,61 +69,50 @@ public class CombattantsAdapter extends AbstractTableModel implements EcouteurMo
                 return null;
         }
     }
-    
+
     @Override
     public Class<?> getColumnClass(int columnIndex) {
-        // Permet à JTable de savoir s'il s'affiche du texte, des nombres, des booléens...
         if (columnIndex == 0) {
             return String.class;
-        }
-        else if(columnIndex >= 1  && columnIndex <= 4){
+        } else if (columnIndex >= 1 && columnIndex <= 4) {
             return Integer.class;
-        }
-        else if(columnIndex == 5){
+        } else if (columnIndex == 5) {
             return Boolean.class;
-        }
-        else{
+        } else {
             return Statut.class;
         }
     }
-    
+
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
-        return true;
-    }
-    
-    @Override
-    public Object getValueAt(int rowIndex, int columnIndex) {
-        Combattant c = this.combattants.getCombattantsVivants()[rowIndex];
-        switch (columnIndex) {
-            case 0: return c.getNom();
-            case 1: return c.getEnergie();
-            case 2: return c.getMinesRestantes();
-            case 3: return c.getBombesRestantes();
-            case 4: return c.getTirsRestants();
-            case 5: return c.isProteger();
-            case 6: return c.getEtat();
-            default: return null;
-        }
-    }
-    
-    
-    @Override
-    public void addTableModelListener(TableModelListener l) {
-        ecouteurs.add(l);
+        return false;
     }
 
     @Override
-    public void removeTableModelListener(TableModelListener l) {
-        ecouteurs.remove(l);
-    }
-    
-    @Override
-    public void modeleMisAJour(Object source) {
-        TableModelEvent event = new TableModelEvent(this);
-        for (TableModelListener l : ecouteurs) {
-            l.tableChanged(event);
+    public Object getValueAt(int rowIndex, int columnIndex) {
+        Combattant c = this.combattants.getCombattantsVivants().get(rowIndex);
+        switch (columnIndex) {
+            case 0:
+                return c.getNom();
+            case 1:
+                return c.getEnergie();
+            case 2:
+                return c.getMinesRestantes();
+            case 3:
+                return c.getBombesRestantes();
+            case 4:
+                return c.getTirsRestants();
+            case 5:
+                return c.estProtege();
+            case 6:
+                return c.getEtat();
+            default:
+                return null;
         }
     }
-    
+
+    @Override
+    public void modeleMisAJour(Object source) {
+        fireTableDataChanged();
+    }
 }
