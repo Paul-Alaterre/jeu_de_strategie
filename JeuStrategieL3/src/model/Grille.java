@@ -18,6 +18,21 @@ public class Grille extends AbstractModeleEcoutable implements IGrille, Ecouteur
     public Grille(int taille, Element[][] elements) {
         this.taille = taille;
         this.elements = elements;
+        if (this.elements != null) {
+            for (int x = 0; x < taille; x++) {
+                for (int y = 0; y < taille; y++) {
+                    if (this.elements[x][y] != null) {
+                        this.elements[x][y].setX(x);
+                        this.elements[x][y].setY(y);
+                        this.elements[x][y].ajoutEcouteur(this);
+                    }
+                }
+            }
+        }
+    }
+
+    public boolean estValide(int x, int y) {
+        return x >= 0 && x < taille && y >= 0 && y < taille;
     }
 
     public Element[][] getElements() {
@@ -30,8 +45,18 @@ public class Grille extends AbstractModeleEcoutable implements IGrille, Ecouteur
     }
     
     public void setElement(int x, int y, Element element) {
+        if (!estValide(x, y)) {
+            return;
+        }
+        if (this.elements[x][y] != null) {
+            this.elements[x][y].retraitEcouteur(this);
+        }
         this.elements[x][y] = element;
-        element.ajoutEcouteur(this);
+        if (element != null) {
+            element.setX(x);
+            element.setY(y);
+            element.ajoutEcouteur(this);
+        }
         fireChangement();
     }
 
@@ -44,7 +69,6 @@ public class Grille extends AbstractModeleEcoutable implements IGrille, Ecouteur
     public void modeleMisAJour(Object source) {
         fireChangement();
     }
-    
     
     
 }

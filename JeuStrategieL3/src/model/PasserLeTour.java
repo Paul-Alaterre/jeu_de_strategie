@@ -14,7 +14,7 @@ public class PasserLeTour implements Action {
     }
     
     @Override
-    public void declancher(){
-        
+    public void declancher(Jeu jeu, Combattant combattant){
+        // Ne rien faire pour économiser son énergie
     }
 }

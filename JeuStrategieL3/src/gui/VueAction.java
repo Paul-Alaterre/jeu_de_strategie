@@ -23,7 +23,7 @@ public abstract class VueAction extends JPanel {
         btn = new JButton();
         
         btn.addActionListener((e) -> {
-            action.declancher();
+            //action.declancher();
         });
     }
 }

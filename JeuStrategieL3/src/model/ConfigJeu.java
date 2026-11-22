@@ -14,12 +14,15 @@ public class ConfigJeu {
     public static final int ENERGIE_INITIALE_DEFAUT = 100;
     public static final int DEGATS_MINE_DEFAUT = 20;
     public static final int DEGATS_BOMBE_DEFAUT = 30;
+    public static final int DEGATS_TIR_DEFAUT = 15;
     public static final int DELAI_BOMBE_DEFAUT = 3;
     public static final int PORTEE_TIR_DEFAUT = 3;
     public static final int COUT_DEPLACEMENT_DEFAUT = 2;
     public static final int COUT_MINE_DEFAUT = 10;
     public static final int COUT_BOMBE_DEFAUT = 15;
     public static final int COUT_BOUCLIER_DEFAUT = 5;
+    public static final int COUT_TIR_DEFAUT = 5;
+    public static final int GAIN_PASTILLE_DEFAUT = 20;
     public static final Ordre ORDRE_DE_JEU_DEFAUT = Ordre.ORDONNEE;
     public static final Visibilitee VISIBILITE_EXPLOSIFS_DEFAUT = Visibilitee.PROPRIETAIRE;
 
@@ -29,12 +32,15 @@ public class ConfigJeu {
     private int energieInitiale;
     private int degatsMine;
     private int degatsBombe;
+    private int degatsTir;
     private int delaiBombe;
     private int porteeTir;
     private int coutDeplacement;
     private int coutMine;
     private int coutBombe;
     private int coutBouclier;
+    private int coutTir;
+    private int gainPastille;
     private Ordre ordreDeJeu;
     private Visibilitee visibiliteExplosifs;
 
@@ -54,12 +60,15 @@ public class ConfigJeu {
         this.energieInitiale = ENERGIE_INITIALE_DEFAUT;
         this.degatsMine = DEGATS_MINE_DEFAUT;
         this.degatsBombe = DEGATS_BOMBE_DEFAUT;
+        this.degatsTir = DEGATS_TIR_DEFAUT;
         this.delaiBombe = DELAI_BOMBE_DEFAUT;
         this.porteeTir = PORTEE_TIR_DEFAUT;
         this.coutDeplacement = COUT_DEPLACEMENT_DEFAUT;
         this.coutMine = COUT_MINE_DEFAUT;
         this.coutBombe = COUT_BOMBE_DEFAUT;
         this.coutBouclier = COUT_BOUCLIER_DEFAUT;
+        this.coutTir = COUT_TIR_DEFAUT;
+        this.gainPastille = GAIN_PASTILLE_DEFAUT;
         this.ordreDeJeu = ORDRE_DE_JEU_DEFAUT;
         this.visibiliteExplosifs = VISIBILITE_EXPLOSIFS_DEFAUT;
     }
@@ -105,11 +114,31 @@ public class ConfigJeu {
         return coutBouclier;
     }
 
+    public int getDegatsTir() {
+        return degatsTir;
+    }
+
+    public int getCoutTir() {
+        return coutTir;
+    }
+
+    public int getGainPastille() {
+        return gainPastille;
+    }
+
     public Ordre getOrdreDeJeu() {
         return ordreDeJeu;
     }
 
+    public void setOrdreDeJeu(Ordre ordreDeJeu) {
+        this.ordreDeJeu = ordreDeJeu;
+    }
+
     public Visibilitee getVisibiliteExplosifs() {
         return visibiliteExplosifs;
+    }
+
+    public void setVisibiliteExplosifs(Visibilitee visibiliteExplosifs) {
+        this.visibiliteExplosifs = visibiliteExplosifs;
     }
 }

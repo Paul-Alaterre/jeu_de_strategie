@@ -20,6 +20,12 @@ public class Bombe extends Mine {
     public int getDelai() {
         return delai;
     }
+
+    public boolean decrementerDelai() {
+        this.delai--;
+        fireChangement();
+        return this.delai <= 0;
+    }
     
     @Override
     public String toString(){

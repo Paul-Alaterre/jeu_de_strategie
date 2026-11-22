@@ -11,13 +11,15 @@ package model;
 public class TourDeCombattant {
     private Action action;
     private Combattant combattant;
+    private Jeu jeu;
     
-    public TourDeCombattant (Action a, Combattant c){
-        action = a;
-        combattant = c;
+    public TourDeCombattant(Jeu jeu, Combattant c, Action a) {
+        this.jeu = jeu;
+        this.combattant = c;
+        this.action = a;
     }
     
     public void jouer(){
-        action.declancher();
+        action.declancher(jeu, combattant);
     }
 }

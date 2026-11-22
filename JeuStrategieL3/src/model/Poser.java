@@ -27,10 +27,35 @@ public class Poser implements Action {
     }
 
     @Override
-    public void declancher() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void declancher(Jeu jeu, Combattant combattant) {
+        Grille plateau = jeu.getPlateau();
+        int targetX = combattant.getX() + orientation.getDx();
+        int targetY = combattant.getY() + orientation.getDy();
+
+        if (!plateau.estValide(targetX, targetY) || !(plateau.getElement(targetX, targetY) instanceof Vide)) {
+            return;
+        }
+
+        boolean visibleParTous = (jeu.getConfig().getVisibiliteExplosifs() == Visibilitee.TOUS);
+
+        if (explosif instanceof Bombe) {
+            if (combattant.getBombesRestantes() <= 0) {
+                return;
+            }
+            combattant.setBombesRestantes(combattant.getBombesRestantes() - 1);
+            combattant.setEnergie(combattant.getEnergie() - jeu.getConfig().getCoutBombe());
+            if (combattant.getEtat() == Statut.VIVANT) {
+                plateau.setElement(targetX, targetY, new Bombe(jeu.getConfig().getDelaiBombe(), combattant, visibleParTous, targetX, targetY));
+            }
+        } else if (explosif instanceof Mine) {
+            if (combattant.getMinesRestantes() <= 0) {
+                return;
+            }
+            combattant.setMinesRestantes(combattant.getMinesRestantes() - 1);
+            combattant.setEnergie(combattant.getEnergie() - jeu.getConfig().getCoutMine());
+            if (combattant.getEtat() == Statut.VIVANT) {
+                plateau.setElement(targetX, targetY, new Mine(combattant, visibleParTous, targetX, targetY));
+            }
+        }
     }
-    
-    
-    
 }
