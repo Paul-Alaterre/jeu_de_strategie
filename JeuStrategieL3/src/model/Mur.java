@@ -19,4 +19,9 @@ public class Mur extends Element {
         super(x, y);
     }
     
+    @Override
+    public String toString(){
+        return "Mur";
+    }
+    
 }

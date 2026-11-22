@@ -6,6 +6,8 @@ package iterator;
 
 import java.util.*;
 import model.Combattant;
+import model.ConfigJeu;
+import model.Ordre;
 
 /**
  *
@@ -19,35 +21,34 @@ public class IteratorCombattant implements Iterator<Combattant> {
     private Integer dernierIRenvoye = null;
     private List<Combattant> combattantsVivants;
     private Combattants iterable;
+    private Random rnd = new Random();
     
     public IteratorCombattant(List<Combattant> combattants, Combattants iterable){
         this.combattantsVivants = combattants;
         this.iterable = iterable;
     }
     
-    
-    
     public List<Combattant> getCombattantsVivants(){
         return combattantsVivants;
     }
     
-    
-    
     @Override
     public boolean hasNext(){
-        if(combattantsVivants.size()>1){
-            return true;
-        }
-        return false;
+        return combattantsVivants.size() > 1;
     }
     
     @Override
     public Combattant next(){
-        if(hasNext() == false){
+        if (!hasNext()) {
             throw new NoSuchElementException();
         }
-        dernierIRenvoye = i;
-        i = (i+1) % combattantsVivants.size(); // reste de la div entière pour avoir la position relative à sa taille. si tailleListe = 5, (4+1)%5 = 0 -> retour au début.
+        if (ConfigJeu.getInstance().getOrdreDeJeu() == Ordre.ALEATOIRE) {
+            dernierIRenvoye = rnd.nextInt(combattantsVivants.size());
+        } else {
+            i = i % combattantsVivants.size();
+            dernierIRenvoye = i;
+            i = (i + 1) % combattantsVivants.size(); // reste de la div entière pour revenir à 0 en fin de liste
+        }
         iterable.setCourrant(combattantsVivants.get(dernierIRenvoye));
         return combattantsVivants.get(dernierIRenvoye);
     }
@@ -63,5 +64,21 @@ public class IteratorCombattant implements Iterator<Combattant> {
         }
         dernierIRenvoye = null;
         iterable.setCourrant(null);
+    }
+
+    public void retirer(Combattant c) {
+        int index = combattantsVivants.indexOf(c);
+        if (index == -1) {
+            return;
+        }
+        combattantsVivants.remove(index);
+        if (index < i) {
+            i--;
+        }
+        if (!combattantsVivants.isEmpty()) {
+            i = i % combattantsVivants.size();
+        } else {
+            i = 0;
+        }
     }
 }

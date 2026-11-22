@@ -9,16 +9,48 @@ package model;
  * @author kakanou251@CAMPUS
  */
 public class Tirer implements Action{
-    Direction direction;
+    private Direction direction;
 
     public Tirer(Direction direction) {
         this.direction = direction;
     }
+    
+    public Direction getDirection(){
+        return direction;
+    }
 
     @Override
-    public void declancher() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void declancher(Jeu jeu, Combattant combattant) {
+        if (combattant.getTirsRestants() <= 0) {
+            return;
+        }
+        combattant.setTirsRestants(combattant.getTirsRestants() - 1);
+        combattant.setEnergie(combattant.getEnergie() - jeu.getConfig().getCoutTir());
+        if (combattant.getEtat() == Statut.MORT) {
+            return;
+        }
+
+        int portee = jeu.getConfig().getPorteeTir();
+        int degats = jeu.getConfig().getDegatsTir();
+        Grille plateau = jeu.getPlateau();
+        int x = combattant.getX();
+        int y = combattant.getY();
+
+        Orientation[] sens = (direction == Direction.HORIZONTAL)
+                ? new Orientation[]{Orientation.O, Orientation.E}
+                : new Orientation[]{Orientation.N, Orientation.S};
+
+        for (Orientation o : sens) {
+            for (int dist = 1; dist <= portee; dist++) {
+                int cx = x + o.getDx() * dist;
+                int cy = y + o.getDy() * dist;
+                if (!plateau.estValide(cx, cy) || plateau.getElement(cx, cy) instanceof Mur) {
+                    break;
+                }
+                if (plateau.getElement(cx, cy) instanceof Combattant cible) {
+                    cible.subirDegats(degats);
+                }
+            }
+        }
     }
-    
-    
 }

@@ -21,7 +21,7 @@ public class GrilleFactory {
         // remplissage de la grille par des Element Vide
         for (int i = 0; i < taille; i++) {
             for (int j = 0; j < taille; j++) {
-                elts[i][j] = new Vide();
+                elts[i][j] = new Vide(i, j);
             }
         }
         return new Grille(taille, elts);
@@ -39,7 +39,7 @@ public class GrilleFactory {
                 } else if (rnd.nextBoolean()) {
                     elts[x][y] = new Mur(x, y);
                 } else {
-                    elts[x][y] = new PastilleEnergie(x, y, 1);
+                    elts[x][y] = new PastilleEnergie(x, y, ConfigJeu.getInstance().getGainPastille());
                 }
             }
         }

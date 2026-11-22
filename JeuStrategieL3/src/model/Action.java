@@ -9,5 +9,5 @@ package model;
  * @author kakanou251@CAMPUS
  */
 public interface Action {
-    public void declancher();
+    public void declancher(Jeu jeu, Combattant combattant);
 }
