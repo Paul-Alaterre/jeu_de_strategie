@@ -10,4 +10,5 @@ package model;
  */
 public interface Explosif {
     public Combattant getProprietaire();
+    public boolean isVisibilite();
 }
