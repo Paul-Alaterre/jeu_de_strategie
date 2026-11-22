@@ -38,7 +38,7 @@ public class StrategieAleatoire implements StrategieCombattant {
 
     @Override
     public Action choisirAction(ProxyGrille proxy) {
-        Combattant moi = trouverProprietaire(proxy);
+        Combattant moi = proxy.getJoueur();
         if (moi == null) {
             return new PasserLeTour();
         }
@@ -96,20 +96,5 @@ public class StrategieAleatoire implements StrategieCombattant {
     private boolean estDansGrille(ProxyGrille proxy, int x, int y) {
         int taille = proxy.getTaille();
         return x >= 0 && x < taille && y >= 0 && y < taille;
-    }
-
-    private Combattant trouverProprietaire(ProxyGrille proxy) {
-        // Si ProxyGrille expose getJoueur(), on peut l'utiliser directement.
-        // Sinon, on retrouve le combattant sur la grille via ses coordonnées.
-        int taille = proxy.getTaille();
-        for (int x = 0; x < taille; x++) {
-            for (int y = 0; y < taille; y++) {
-                Element e = proxy.getElement(x, y);
-                if (e instanceof Combattant c && c.getX() == x && c.getY() == y) {
-                    return c;
-                }
-            }
-        }
-        return null;
     }
 }

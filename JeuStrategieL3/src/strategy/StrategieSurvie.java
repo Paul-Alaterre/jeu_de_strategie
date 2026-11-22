@@ -17,8 +17,11 @@ import proxy.ProxyGrille;
  */
 public class StrategieSurvie implements StrategieCombattant {
 
-    private final Combattant joueur;
+    private Combattant joueur;
     private static final Orientation[] CARDINALES = {Orientation.N, Orientation.S, Orientation.E, Orientation.O};
+
+    public StrategieSurvie() {
+    }
 
     public StrategieSurvie(Combattant joueur) {
         this.joueur = joueur;
@@ -26,8 +29,9 @@ public class StrategieSurvie implements StrategieCombattant {
 
     @Override
     public Action choisirAction(ProxyGrille proxy) {
-        int x = joueur.getX();
-        int y = joueur.getY();
+        Combattant moi = (this.joueur != null) ? this.joueur : proxy.getJoueur();
+        int x = moi.getX();
+        int y = moi.getY();
 
         // 1. Chercher une pastille d'énergie sur une des 4 cases adjacentes
         for (Orientation o : CARDINALES) {
@@ -38,7 +42,7 @@ public class StrategieSurvie implements StrategieCombattant {
         }
 
         // 2. Si danger immédiat autour (ennemi ou explosif visible), activer le bouclier
-        if (!joueur.estProtege() && joueur.getEnergie() > ConfigJeu.getInstance().getCoutBouclier()) {
+        if (!moi.estProtege() && moi.getEnergie() > ConfigJeu.getInstance().getCoutBouclier()) {
             for (Orientation o : Orientation.values()) {
                 Element voisin = getVoisin(proxy, x, y, o);
                 if (voisin instanceof Combattant || voisin instanceof Explosif) {

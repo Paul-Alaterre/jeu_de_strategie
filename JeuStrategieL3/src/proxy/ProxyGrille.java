@@ -28,6 +28,10 @@ public class ProxyGrille extends AbstractModeleEcoutable implements IGrille, Eco
         grille.ajoutEcouteur(this);
     }
 
+    public Combattant getJoueur() {
+        return this.joueur;
+    }
+
     @Override
     public Element getElement(int x, int y) {
         Element e = grille.getElement(x, y);

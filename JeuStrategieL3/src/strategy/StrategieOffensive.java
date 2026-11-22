@@ -18,9 +18,12 @@ import proxy.ProxyGrille;
  */
 public class StrategieOffensive implements StrategieCombattant {
 
-    private final Combattant joueur;
+    private Combattant joueur;
     private final Random rnd = new Random();
     private static final Orientation[] CARDINALES = {Orientation.N, Orientation.S, Orientation.E, Orientation.O};
+
+    public StrategieOffensive() {
+    }
 
     public StrategieOffensive(Combattant joueur) {
         this.joueur = joueur;
@@ -28,12 +31,13 @@ public class StrategieOffensive implements StrategieCombattant {
 
     @Override
     public Action choisirAction(ProxyGrille proxy) {
-        int x = joueur.getX();
-        int y = joueur.getY();
+        Combattant moi = (this.joueur != null) ? this.joueur : proxy.getJoueur();
+        int x = moi.getX();
+        int y = moi.getY();
         int t = proxy.getTaille();
 
         // 1. Si un ennemi est aligné sur la même ligne (x) ou la même colonne (y), tirer
-        if (joueur.getTirsRestants() > 0) {
+        if (moi.getTirsRestants() > 0) {
             for (int i = 0; i < t; i++) {
                 if (i != y && proxy.getElement(x, i) instanceof Combattant) {
                     return new Tirer(Direction.HORIZONTAL);
@@ -49,11 +53,11 @@ public class StrategieOffensive implements StrategieCombattant {
             int nx = x + o.getDx();
             int ny = y + o.getDy();
             if (nx >= 0 && nx < t && ny >= 0 && ny < t && proxy.getElement(nx, ny) instanceof Vide) {
-                if (joueur.getBombesRestantes() > 0) {
-                    return new Poser(o, new Bombe(ConfigJeu.getInstance().getDelaiBombe(), joueur, false, nx, ny));
+                if (moi.getBombesRestantes() > 0) {
+                    return new Poser(o, new Bombe(ConfigJeu.getInstance().getDelaiBombe(), moi, false, nx, ny));
                 }
-                if (joueur.getMinesRestantes() > 0) {
-                    return new Poser(o, new Mine(joueur, false, nx, ny));
+                if (moi.getMinesRestantes() > 0) {
+                    return new Poser(o, new Mine(moi, false, nx, ny));
                 }
             }
         }

@@ -22,7 +22,7 @@ import strategy.*;
  *
  * @author pawlus
  */
-public class NewMain {
+public class Gui {
 
     private static final List<JFrame> fenetresActives = new ArrayList<>();
 
@@ -312,7 +312,11 @@ public class NewMain {
         }
     }
 
-    public static void main(String[] args) {
+    public static void lancer() {
         SwingUtilities.invokeLater(() -> ouvrirDialogueConfigEtLancer(null));
+    }
+
+    public static void main(String[] args) {
+        lancer();
     }
 }
