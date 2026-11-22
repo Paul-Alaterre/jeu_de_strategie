@@ -5,6 +5,7 @@
 
 package gui;
 
+import factory.GrilleFactory;
 import javax.swing.*;
 import model.*;
 import java.awt.*;
