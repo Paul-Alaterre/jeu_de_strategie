@@ -18,7 +18,7 @@ import model.Combattant;
 public class Combattants implements Iterable<Combattant> {
     private List<Combattant> combattantsVivants;
     private Combattant courrant;
-    private Iterator<Combattant> it;
+    private IteratorCombattant it;
     
     public Combattants(List<Combattant> combattants){
         combattantsVivants = combattants;
@@ -26,10 +26,12 @@ public class Combattants implements Iterable<Combattant> {
         it = new IteratorCombattant(combattantsVivants, this);
     }
     
-    
-    
     public void retirerCourrant(){
         it.remove();
+    }
+
+    public void retirer(Combattant c) {
+        it.retirer(c);
     }
     
     public void setCourrant(Combattant c){
@@ -43,8 +45,6 @@ public class Combattants implements Iterable<Combattant> {
     public List<Combattant> getCombattantsVivants(){
         return combattantsVivants;
     }
-    
-    
     
     @Override
     public Iterator<Combattant> iterator(){

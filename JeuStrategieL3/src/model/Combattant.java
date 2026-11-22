@@ -8,7 +8,7 @@ package model;
  *
  * @author kakanou251@CAMPUS
  */
-public class Combattant {
+public class Combattant extends Element {
     
     private String nom;
     private int energie;
@@ -18,7 +18,8 @@ public class Combattant {
     private boolean estProtege;
     private Statut etat;
 
-    public Combattant(String nom, int energie, int minesRestantes, int bombesRestantes, int tirsRestants, boolean estProtege, Statut etat) {
+    public Combattant(String nom, int energie, int minesRestantes, int bombesRestantes, int tirsRestants, boolean estProtege, Statut etat, int x, int y) {
+        super(x, y);
         this.nom = nom;
         this.energie = energie;
         this.minesRestantes = minesRestantes;
@@ -26,6 +27,14 @@ public class Combattant {
         this.tirsRestants = tirsRestants;
         this.estProtege = estProtege;
         this.etat = etat;
+    }
+
+    public Combattant(String nom, int energie, int minesRestantes, int bombesRestantes, int tirsRestants, boolean estProtege, Statut etat) {
+        this(nom, energie, minesRestantes, bombesRestantes, tirsRestants, estProtege, etat, 0, 0);
+    }
+
+    public Combattant(String nom, int energie, int nbMines, int nbBombes, int nbTirs){
+        this(nom, energie, nbMines, nbBombes, nbTirs, false, Statut.VIVANT, 0, 0);
     }
 
     public String getNom() {
@@ -42,6 +51,10 @@ public class Combattant {
 
     public void setEnergie(int energie) {
         this.energie = energie;
+        if (this.energie <= 0) {
+            this.etat = Statut.MORT;
+        }
+        fireChangement();
     }
 
     public int getMinesRestantes() {
@@ -50,6 +63,7 @@ public class Combattant {
 
     public void setMinesRestantes(int minesRestantes) {
         this.minesRestantes = minesRestantes;
+        fireChangement();
     }
 
     public int getBombesRestantes() {
@@ -58,6 +72,7 @@ public class Combattant {
 
     public void setBombesRestantes(int bombesRestantes) {
         this.bombesRestantes = bombesRestantes;
+        fireChangement();
     }
 
     public int getTirsRestants() {
@@ -66,14 +81,16 @@ public class Combattant {
 
     public void setTirsRestants(int tirsRestants) {
         this.tirsRestants = tirsRestants;
+        fireChangement();
     }
 
-    public boolean isProteger() {
+    public boolean estProtege() {
         return estProtege;
     }
 
-    public void setProteger(boolean proteger) {
+    public void setProtege(boolean proteger) {
         this.estProtege = proteger;
+        fireChangement();
     }
 
     public Statut getEtat() {
@@ -82,18 +99,14 @@ public class Combattant {
 
     public void setEtat(Statut etat) {
         this.etat = etat;
+        fireChangement();
     }
     
-    
-    
-    public Combattant(String nom, int energie, int nbMines, int nbBombes, int nbTirs){
-        this.nom = nom;
-        this.energie = energie;
-        minesRestantes = nbMines;
-        bombesRestantes = nbBombes;
-        tirsRestants = nbTirs;
-        estProtege = false;
-        etat = Statut.VIVANT;
+
+    public void subirDegats(int degats) {
+        if (!this.estProtege && this.etat == Statut.VIVANT) {
+            this.setEnergie(this.energie - degats);
+        }
     }
     
     @Override
