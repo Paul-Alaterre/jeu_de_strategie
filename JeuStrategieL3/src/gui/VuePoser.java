@@ -45,14 +45,6 @@ public class VuePoser extends VueAction{
                 break;
         }
         
-        Explosif e = p.getExplosif();
-        
-        if (e instanceof Bombe) {
-            add(new JLabel("Poser une bombe"));
-        } else if (e instanceof Mine) {
-            add(new JLabel("Poser une mine"));
-        }
-        
         add(btn);
     }
 }

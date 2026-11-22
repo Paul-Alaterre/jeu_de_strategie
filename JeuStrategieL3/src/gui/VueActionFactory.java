@@ -26,4 +26,10 @@ public class VueActionFactory {
         else
             throw new RuntimeException("Aucune action de ce type");
     }
+
+    public static VueAction creer(Action a, Combattant c, Jeu jeu) {
+        VueAction vue = creer(a, c);
+        vue.setContexte(jeu, c);
+        return vue;
+    }
 }

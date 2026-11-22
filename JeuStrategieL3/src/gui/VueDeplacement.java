@@ -30,7 +30,6 @@ public class VueDeplacement extends VueAction{
             case NO -> btn.setText("↖");
         }
         
-        add(new JLabel("Déplacer"));
         add(btn);
     }
 }

@@ -6,12 +6,13 @@ package gui;
 
 import javax.swing.*;
 import model.Combattant;
+import utils.observer.EcouteurModele;
 
 /**
  *
  * @author pawlus
  */
-public class VueInventaire extends JPanel{
+public class VueInventaire extends JPanel implements EcouteurModele {
     private Combattant combattant;
     
     private VueItem energie;
@@ -22,6 +23,7 @@ public class VueInventaire extends JPanel{
     
     public VueInventaire(Combattant c){
         combattant = c;
+        combattant.ajoutEcouteur(this);
         
         energie = new VueItem("Énergie", String.valueOf(c.getEnergie()));
         bouclier = new VueItem("Bouclier", String.valueOf(c.estProtege()));
@@ -34,6 +36,15 @@ public class VueInventaire extends JPanel{
         add(tirs);
         add(mines);
         add(bombes);
+    }
+
+    @Override
+    public void modeleMisAJour(Object source) {
+        energie.setValeur(String.valueOf(combattant.getEnergie()));
+        bouclier.setValeur(String.valueOf(combattant.estProtege()));
+        tirs.setValeur(String.valueOf(combattant.getTirsRestants()));
+        mines.setValeur(String.valueOf(combattant.getMinesRestantes()));
+        bombes.setValeur(String.valueOf(combattant.getBombesRestantes()));
     }
     
     public VueItem getVueEnergie(){

@@ -27,9 +27,6 @@ public class Jeu extends AbstractModeleEcoutable implements EcouteurModele {
         this.plateau.ajoutEcouteur(this);
         /* copie pour garder la liste joueurs qui ont participés des le départ*/
         this.vivants = new Combattants(new ArrayList<>(Arrays.asList(joueurs))); 
-        for (Combattant c : joueurs) {
-            c.ajoutEcouteur(this);
-        }
     }
 
     public void init() {

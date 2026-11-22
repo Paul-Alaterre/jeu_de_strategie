@@ -22,14 +22,13 @@ public class VueTirer extends VueAction{
         
         switch(t.getDirection()){
             case Direction.VERTICAL :
-                btn.setText("↕");
+                btn.setText("Vertical ↕");
                 break;
             case Direction.HORIZONTAL : 
-                btn.setText("↔");
+                btn.setText("Horizontal ↔");
                 break;
         }
         
-        add(new JLabel("Tirer"));
         add(btn);
     }
 }

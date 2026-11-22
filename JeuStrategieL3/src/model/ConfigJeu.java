@@ -23,6 +23,8 @@ public class ConfigJeu {
     public static final int COUT_BOUCLIER_DEFAUT = 5;
     public static final int COUT_TIR_DEFAUT = 5;
     public static final int GAIN_PASTILLE_DEFAUT = 20;
+    public static final int NB_JOUEURS_HUMAINS_DEFAUT = 1;
+    public static final int NB_JOUEURS_IA_DEFAUT = 2;
     public static final Ordre ORDRE_DE_JEU_DEFAUT = Ordre.ORDONNEE;
     public static final Visibilitee VISIBILITE_EXPLOSIFS_DEFAUT = Visibilitee.PROPRIETAIRE;
 
@@ -41,6 +43,8 @@ public class ConfigJeu {
     private int coutBouclier;
     private int coutTir;
     private int gainPastille;
+    private int nbJoueursHumains;
+    private int nbJoueursIA;
     private Ordre ordreDeJeu;
     private Visibilitee visibiliteExplosifs;
 
@@ -69,6 +73,8 @@ public class ConfigJeu {
         this.coutBouclier = COUT_BOUCLIER_DEFAUT;
         this.coutTir = COUT_TIR_DEFAUT;
         this.gainPastille = GAIN_PASTILLE_DEFAUT;
+        this.nbJoueursHumains = NB_JOUEURS_HUMAINS_DEFAUT;
+        this.nbJoueursIA = NB_JOUEURS_IA_DEFAUT;
         this.ordreDeJeu = ORDRE_DE_JEU_DEFAUT;
         this.visibiliteExplosifs = VISIBILITE_EXPLOSIFS_DEFAUT;
     }
@@ -124,6 +130,46 @@ public class ConfigJeu {
 
     public int getGainPastille() {
         return gainPastille;
+    }
+
+    public void setTaillePlateau(int taillePlateau) {
+        this.taillePlateau = taillePlateau;
+    }
+
+    public void setEnergieInitiale(int energieInitiale) {
+        this.energieInitiale = energieInitiale;
+    }
+
+    public void setDegatsMine(int degatsMine) {
+        this.degatsMine = degatsMine;
+    }
+
+    public void setDegatsBombe(int degatsBombe) {
+        this.degatsBombe = degatsBombe;
+    }
+
+    public void setDelaiBombe(int delaiBombe) {
+        this.delaiBombe = delaiBombe;
+    }
+
+    public void setPorteeTir(int porteeTir) {
+        this.porteeTir = porteeTir;
+    }
+
+    public int getNbJoueursHumains() {
+        return nbJoueursHumains;
+    }
+
+    public void setNbJoueursHumains(int nbJoueursHumains) {
+        this.nbJoueursHumains = nbJoueursHumains;
+    }
+
+    public int getNbJoueursIA() {
+        return nbJoueursIA;
+    }
+
+    public void setNbJoueursIA(int nbJoueursIA) {
+        this.nbJoueursIA = nbJoueursIA;
     }
 
     public Ordre getOrdreDeJeu() {
