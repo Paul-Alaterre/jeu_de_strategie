@@ -8,6 +8,7 @@ import java.util.*;
 import model.Combattant;
 import model.ConfigJeu;
 import model.Ordre;
+import model.Statut;
 
 /**
  *
@@ -42,6 +43,7 @@ public class IteratorCombattant implements Iterator<Combattant> {
         if (!hasNext()) {
             throw new NoSuchElementException();
         }
+        
         if (ConfigJeu.getInstance().getOrdreDeJeu() == Ordre.ALEATOIRE) {
             dernierIRenvoye = rnd.nextInt(combattantsVivants.size());
         } else {
@@ -49,10 +51,15 @@ public class IteratorCombattant implements Iterator<Combattant> {
             dernierIRenvoye = i;
             i = (i + 1) % combattantsVivants.size(); // reste de la div entière pour revenir à 0 en fin de liste
         }
+        
+        if(combattantsVivants.get(dernierIRenvoye).getEtat() == Statut.MORT){ // on verifie si le nouveau courrant est mort, si c'est le cas on le saute en passant au suivant
+            next();
+        }
+        
         iterable.setCourrant(combattantsVivants.get(dernierIRenvoye));
         return combattantsVivants.get(dernierIRenvoye);
     }
-    
+    /*
     @Override
     public void remove(){
         if(dernierIRenvoye == null || dernierIRenvoye == i){
@@ -80,5 +87,5 @@ public class IteratorCombattant implements Iterator<Combattant> {
         } else {
             i = 0;
         }
-    }
+    }*/
 }

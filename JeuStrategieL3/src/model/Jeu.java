@@ -119,7 +119,6 @@ public class Jeu extends AbstractModeleEcoutable implements EcouteurModele {
                 if (plateau.getElement(c.getX(), c.getY()) == c) {
                     plateau.setElement(c.getX(), c.getY(), new Vide(c.getX(), c.getY()));
                 }
-                vivants.retirer(c);
             }
         }
     }

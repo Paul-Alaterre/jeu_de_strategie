@@ -29,11 +29,11 @@ public class Combattants implements Iterable<Combattant> {
     public void retirerCourrant(){
         it.remove();
     }
-
+/*
     public void retirer(Combattant c) {
         it.retirer(c);
     }
-    
+    */
     public void setCourrant(Combattant c){
         courrant = c;
     }
