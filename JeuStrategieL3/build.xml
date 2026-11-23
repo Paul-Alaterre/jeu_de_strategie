@@ -10,6 +10,38 @@
 <project name="JeuStrategieL3" default="default" basedir=".">
     <description>Builds, tests, and runs the project JeuStrategieL3.</description>
     <import file="nbproject/build-impl.xml"/>
+
+    <target name="livraison" depends="default" description="Prépare le dossier ../livraison (src, doc, dist, rapport) demandé par le sujet.">
+        <mkdir dir="../livraison/src"/>
+        <mkdir dir="../livraison/doc"/>
+        <mkdir dir="../livraison/dist"/>
+        <mkdir dir="../livraison/rapport"/>
+        <copy todir="../livraison/src" overwrite="true">
+            <fileset dir="${src.dir}"/>
+        </copy>
+        <copy todir="../livraison/doc" overwrite="true">
+            <fileset dir="${dist.javadoc.dir}"/>
+        </copy>
+        <copy file="${dist.jar}" todir="../livraison/dist" overwrite="true"/>
+    </target>
+
+    <target name="open-javadoc" depends="javadoc" description="Génère et ouvre la Javadoc dans le navigateur.">
+        <exec executable="cmd" osfamily="windows">
+            <arg value="/c"/>
+            <arg value="start"/>
+            <arg value=""/>
+            <arg file="${dist.javadoc.dir}/index.html"/>
+        </exec>
+    </target>
+
+    <target name="-post-test-run" depends="init,compile-test,-pre-test-run,-do-test-run" if="have.tests">
+        <java classname="model.CombattantTest" classpath="${run.test.classpath}" failonerror="true" fork="true">
+            <jvmarg value="-ea"/>
+        </java>
+        <java classname="proxy.ProxyGrilleTest" classpath="${run.test.classpath}" failonerror="true" fork="true">
+            <jvmarg value="-ea"/>
+        </java>
+    </target>
     <!--
 
     There exist several targets which are by default empty and which can be 

@@ -1,0 +1,16 @@
+﻿# Dossiers générés par Ant / NetBeans dans JeuStrategieL3 (n'affecte pas livraison/)
+JeuStrategieL3/build/
+JeuStrategieL3/dist/
+JeuStrategieL3/nbproject/private/
+
+# Fichiers compilés Java et archives temporaires
+*.class
+*.log
+hs_err_pid*
+
+# Fichiers d'environnements de développement (IDE) et OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
