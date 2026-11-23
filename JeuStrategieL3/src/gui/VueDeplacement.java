@@ -20,14 +20,14 @@ public class VueDeplacement extends VueAction{
         action = d;
         
         switch(d.getOrientation()){
-            case N  -> btn.setText("↑");
-            case NE -> btn.setText("↗");
-            case E  -> btn.setText("→");
-            case SE -> btn.setText("↘");
-            case S  -> btn.setText("↓");
-            case SO -> btn.setText("↙");
-            case O  -> btn.setText("←");
-            case NO -> btn.setText("↖");
+            case NORD  -> btn.setText("↑");
+            case NORD_EST -> btn.setText("↗");
+            case EST  -> btn.setText("→");
+            case SUD_EST -> btn.setText("↘");
+            case SUD  -> btn.setText("↓");
+            case SUD_OUEST -> btn.setText("↙");
+            case OUEST  -> btn.setText("←");
+            case NORD_OUEST -> btn.setText("↖");
         }
         
         add(btn);

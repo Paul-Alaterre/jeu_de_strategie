@@ -10,32 +10,32 @@ package model;
  * @author kakanou251@CAMPUS
  */
 public enum Orientation {
-    N,
-    NE,
-    E,
-    SE,
-    S,
-    SO,
-    O,
-    NO;
+    NORD,
+    NORD_EST,
+    EST,
+    SUD_EST,
+    SUD,
+    SUD_OUEST,
+    OUEST,
+    NORD_OUEST;
 
     public int getDx() {
         return switch (this) {
-            case N, NE, NO -> -1;
-            case S, SE, SO -> 1;
+            case NORD, NORD_EST, NORD_OUEST -> -1;
+            case SUD, SUD_EST, SUD_OUEST -> 1;
             default -> 0;
         };
     }
 
     public int getDy() {
         return switch (this) {
-            case E, NE, SE -> 1;
-            case O, NO, SO -> -1;
+            case EST, NORD_EST, SUD_EST -> 1;
+            case OUEST, NORD_OUEST, SUD_OUEST -> -1;
             default -> 0;
         };
     }
 
     public boolean estCardinale() {
-        return this == N || this == S || this == E || this == O;
+        return this == NORD || this == SUD || this == EST || this == OUEST;
     }
 }

@@ -37,8 +37,8 @@ public class Tirer implements Action{
         int y = combattant.getY();
 
         Orientation[] sens = (direction == Direction.HORIZONTAL)
-                ? new Orientation[]{Orientation.O, Orientation.E}
-                : new Orientation[]{Orientation.N, Orientation.S};
+                ? new Orientation[]{Orientation.OUEST, Orientation.EST}
+                : new Orientation[]{Orientation.NORD, Orientation.SUD};
 
         for (Orientation o : sens) {
             for (int dist = 1; dist <= portee; dist++) {

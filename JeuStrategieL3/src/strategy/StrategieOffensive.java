@@ -20,7 +20,7 @@ public class StrategieOffensive implements StrategieCombattant {
 
     private Combattant joueur;
     private final Random rnd = new Random();
-    private static final Orientation[] CARDINALES = {Orientation.N, Orientation.S, Orientation.E, Orientation.O};
+    private static final Orientation[] CARDINALES = {Orientation.NORD, Orientation.SUD, Orientation.EST, Orientation.OUEST};
 
     public StrategieOffensive() {
     }

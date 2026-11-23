@@ -19,28 +19,28 @@ public class VuePoser extends VueAction{
         action = p;
         
         switch(p.getOrientation()){
-            case Orientation.N :
+            case Orientation.NORD :
                 btn.setText("↑");
                 break;
-            case Orientation.NE :
+            case Orientation.NORD_EST :
                 btn.setText("↗");
                 break;
-            case Orientation.E :
+            case Orientation.EST :
                 btn.setText("→");
                 break;
-            case Orientation.SE :
+            case Orientation.SUD_EST :
                 btn.setText("↘");
                 break;
-            case Orientation.S :
+            case Orientation.SUD :
                 btn.setText("↓");
                 break;
-            case Orientation.SO :
+            case Orientation.SUD_OUEST :
                 btn.setText("↙");
                 break;
-            case Orientation.O :
+            case Orientation.OUEST :
                 btn.setText("←");
                 break;
-            case Orientation.NO :
+            case Orientation.NORD_OUEST :
                 btn.setText("↖");
                 break;
         }

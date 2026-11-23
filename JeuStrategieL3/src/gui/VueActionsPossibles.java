@@ -24,9 +24,9 @@ public class VueActionsPossibles extends JScrollPane {
     private model.Action[] actionsPossibles;
 
     private static final Orientation[][] GRILLE_MANETTE_3X3 = {
-        {Orientation.NO, Orientation.N, Orientation.NE},
-        {Orientation.O,  null,          Orientation.E},
-        {Orientation.SO, Orientation.S, Orientation.SE}
+        {Orientation.NORD_OUEST, Orientation.NORD, Orientation.NORD_EST},
+        {Orientation.OUEST,  null,          Orientation.EST},
+        {Orientation.SUD_OUEST, Orientation.SUD, Orientation.SUD_EST}
     };
 
     public VueActionsPossibles(model.Action[] actions, Combattant c) {
