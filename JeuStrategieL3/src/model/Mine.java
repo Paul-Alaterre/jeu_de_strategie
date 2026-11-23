@@ -5,6 +5,9 @@
 package model;
 
 /**
+ * Élément explosif posé par un combattant sur une case de la grille.
+ * Elle reste active indéfiniment jusqu'à ce qu'un combattant se déplace sur sa case,
+ * lui infligeant alors les dégâts configurés.
  *
  * @author kakanou251@CAMPUS
  */

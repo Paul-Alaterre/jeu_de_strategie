@@ -7,6 +7,9 @@ package model;
 import utils.observer.AbstractModeleEcoutable;
 
 /**
+ * Classe abstraite de base représentant toute entité pouvant occuper une case
+ * de la grille à des coordonnées (x, y) données. Hérite de AbstractModeleEcoutable
+ * pour notifier la grille de tout changement d'état interne.
  *
  * @author kakanou251@CAMPUS
  */

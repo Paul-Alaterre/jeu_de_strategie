@@ -5,6 +5,8 @@
 package model;
 
 /**
+ * Énumération définissant le mode de succession des tours des combattants
+ * (ORDONNEE en boucle fixe ou ALEATOIRE à chaque tour).
  *
  * @author kakanou251@CAMPUS
  */

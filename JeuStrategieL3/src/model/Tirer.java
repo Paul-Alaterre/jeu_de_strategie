@@ -5,6 +5,10 @@
 package model;
 
 /**
+ * Action permettant à un combattant de tirer simultanément dans les deux sens d'un axe
+ * (HORIZONTAL ou VERTICAL) jusqu'à la portée configurée. Le tir consomme une munition
+ * et de l'énergie, inflige des dégâts aux combattants alignés, et s'arrête dès qu'il
+ * rencontre un Mur ou le bord du plateau.
  *
  * @author kakanou251@CAMPUS
  */
@@ -19,6 +23,13 @@ public class Tirer implements Action{
         return direction;
     }
 
+    /**
+     * Propage le tir dans les deux sens opposés de la direction choisie jusqu'à la portée maximale,
+     * en s'arrêtant au premier mur ou bord de grille rencontré dans chaque sens.
+     *
+     * @param jeu la partie en cours
+     * @param combattant le combattant qui tire
+     */
     @Override
     public void declancher(Jeu jeu, Combattant combattant) {
         if (combattant.getTirsRestants() <= 0) {

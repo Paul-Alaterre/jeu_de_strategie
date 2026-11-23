@@ -5,6 +5,9 @@
 package model;
 
 /**
+ * Action défensive permettant au combattant, contre un coût en énergie, d'activer
+ * un bouclier qui l'immunise contre tous les dégâts externes (tirs, mines, bombes)
+ * jusqu'au début de son prochain tour.
  *
  * @author pawlus
  */

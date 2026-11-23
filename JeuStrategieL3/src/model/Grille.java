@@ -8,6 +8,9 @@ import utils.observer.AbstractModeleEcoutable;
 import utils.observer.EcouteurModele;
 
 /**
+ * Représente le plateau de jeu réel sous forme d'une matrice 2D d'objets Element.
+ * Elle observe chacun de ses éléments et notifie à son tour ses propres écouteurs
+ * (le Jeu, la vue omnisciente et les ProxyGrille) dès qu'une case est modifiée.
  *
  * @author kakanou251@CAMPUS
  */
@@ -15,6 +18,12 @@ public class Grille extends AbstractModeleEcoutable implements IGrille, Ecouteur
     private int taille;
     private Element[][] elements;
 
+    /**
+     * Construit une grille carrée de la taille donnée et abonne la grille aux notifications de chaque élément.
+     *
+     * @param taille dimension de la grille
+     * @param elements matrice 2D initiale des éléments
+     */
     public Grille(int taille, Element[][] elements) {
         this.taille = taille;
         this.elements = elements;
@@ -31,6 +40,13 @@ public class Grille extends AbstractModeleEcoutable implements IGrille, Ecouteur
         }
     }
 
+    /**
+     * Vérifie si les coordonnées (x, y) se trouvent bien à l'intérieur des limites de la grille.
+     *
+     * @param x indice de ligne
+     * @param y indice de colonne
+     * @return true si la case existe dans la grille, false sinon
+     */
     public boolean estValide(int x, int y) {
         return x >= 0 && x < taille && y >= 0 && y < taille;
     }
@@ -44,6 +60,14 @@ public class Grille extends AbstractModeleEcoutable implements IGrille, Ecouteur
         return this.elements[x][y];
     }
     
+    /**
+     * Remplace l'élément situé à la case (x, y), met à jour ses coordonnées et ses abonnements Observer,
+     * puis notifie les écouteurs de la grille.
+     *
+     * @param x indice de ligne
+     * @param y indice de colonne
+     * @param element le nouvel élément à placer
+     */
     public void setElement(int x, int y, Element element) {
         if (!estValide(x, y)) {
             return;

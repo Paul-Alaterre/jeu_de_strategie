@@ -5,6 +5,9 @@
 package model;
 
 /**
+ * Sous-classe de Mine dotée d'un compte à rebours en nombre de tours (delai).
+ * Elle explose soit immédiatement si un combattant marche dessus, soit automatiquement
+ * lorsque son délai atteint zéro, en infligeant des dégâts sur sa case et sur les 8 cases voisines.
  *
  * @author kakanou251@CAMPUS
  */
@@ -21,6 +24,12 @@ public class Bombe extends Mine {
         return delai;
     }
 
+    /**
+     * Décrémente d'un tour le compte à rebours de la bombe, notifie les observateurs
+     * et indique si la bombe doit exploser.
+     *
+     * @return true si le délai est arrivé à 0 ou moins (explosion), false sinon
+     */
     public boolean decrementerDelai() {
         this.delai--;
         fireChangement();

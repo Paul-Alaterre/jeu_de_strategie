@@ -7,6 +7,8 @@ package gui;
 import model.*;
 
 /**
+ * Fabrique permettant d'instancier le composant graphique (VueAction) correspondant
+ * au type concret d'une Action métier (Deplacement, Tirer, Poser, ActiverBouclier, PasserLeTour).
  *
  * @author pawlus
  */

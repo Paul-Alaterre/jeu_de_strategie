@@ -11,6 +11,8 @@ import utils.observer.EcouteurModele;
 import utils.observer.ModeleEcoutable;
 
 /**
+ * Composant graphique Swing représentant visuellement une grille de jeu (IGrille, réelle ou ProxyGrille).
+ * Écoute les notifications du modèle pour rafraîchir automatiquement l'affichage de chaque case.
  *
  * @author pawlus
  */

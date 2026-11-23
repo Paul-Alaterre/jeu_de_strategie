@@ -5,6 +5,10 @@
 package model;
 
 /**
+ * Action permettant à un combattant de se déplacer d'une case dans l'une des quatre
+ * directions cardinales (NORD, SUD, EST, OUEST), moyennant un coût en énergie.
+ * Résout les interactions avec la case d'arrivée (blocage par un mur ou un autre combattant,
+ * ramassage d'une pastille d'énergie, ou déclenchement d'une mine/bombe).
  *
  * @author kakanou251@CAMPUS
  */
@@ -19,6 +23,13 @@ public class Deplacement implements Action{
         return orientaiton;
     }
 
+    /**
+     * Effectue le déplacement du combattant vers la case cible si l'orientation est cardinale
+     * et la case accessible, applique le coût énergétique et déclenche l'effet de l'élément rencontré.
+     *
+     * @param jeu la partie en cours
+     * @param combattant le combattant qui se déplace
+     */
     @Override
     public void declancher(Jeu jeu, Combattant combattant) {
         // Déplacement autorisé uniquement dans les 4 directions cardinales (N, S, E, O)

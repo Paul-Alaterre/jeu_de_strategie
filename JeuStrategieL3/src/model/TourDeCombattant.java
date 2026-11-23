@@ -5,6 +5,8 @@
 package model;
 
 /**
+ * Encapsule et déclenche l'exécution de l'Action choisie par un Combattant donné
+ * au sein d'une instance de Jeu lors de son tour.
  *
  * @author kakanou251@CAMPUS
  */

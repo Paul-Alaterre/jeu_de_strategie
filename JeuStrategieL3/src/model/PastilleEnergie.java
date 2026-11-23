@@ -5,6 +5,8 @@
 package model;
 
 /**
+ * Élément bonus présent sur la grille permettant au combattant qui se déplace sur sa case
+ * de récupérer une quantité définie d'énergie avant que la pastille ne disparaisse.
  *
  * @author kakanou251@CAMPUS
  */

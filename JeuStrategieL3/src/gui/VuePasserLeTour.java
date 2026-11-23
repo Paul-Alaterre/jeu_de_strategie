@@ -8,6 +8,7 @@ import javax.swing.JButton;
 import model.*;
 
 /**
+ * Vue graphique spécialisée représentant le bouton pour l'action PasserLeTour.
  *
  * @author pawlus
  */

@@ -10,6 +10,7 @@ import model.Orientation;
 import model.*;
 
 /**
+ * Vue graphique spécialisée représentant un bouton directionnel pour une action Poser (mine ou bombe).
  *
  * @author pawlus
  */

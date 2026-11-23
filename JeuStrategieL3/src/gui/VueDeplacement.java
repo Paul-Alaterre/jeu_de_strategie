@@ -12,6 +12,7 @@ import model.Orientation;
 import model.*;
 
 /**
+ * Vue graphique spécialisée représentant un bouton fléché pour une action de Deplacement.
  *
  * @author pawlus
  */

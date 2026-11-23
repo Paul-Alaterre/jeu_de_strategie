@@ -9,6 +9,8 @@ import model.Combattant;
 import utils.observer.EcouteurModele;
 
 /**
+ * Panneau graphique observant un Combattant afin d'afficher en temps réel son inventaire
+ * et son état (énergie, bouclier, tirs, mines et bombes restants).
  *
  * @author pawlus
  */

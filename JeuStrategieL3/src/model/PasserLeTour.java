@@ -5,6 +5,8 @@
 package model;
 
 /**
+ * Action neutre permettant à un combattant de ne rien faire durant son tour
+ * afin d'économiser son énergie et ses munitions.
  *
  * @author pawlus
  */

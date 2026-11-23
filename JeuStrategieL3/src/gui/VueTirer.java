@@ -13,6 +13,7 @@ import model.*;
 import model.Tirer;
 
 /**
+ * Vue graphique spécialisée représentant un bouton pour une action Tirer (horizontal ou vertical).
  *
  * @author pawlus
  */

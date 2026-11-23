@@ -10,6 +10,9 @@ import model.*;
 import utils.observer.EcouteurModele;
 
 /**
+ * Classe abstraite de base représentant le bouton graphique associé à une Action d'un combattant.
+ * Écoute le modèle Jeu pour activer ou désactiver dynamiquement le bouton selon que c'est le tour
+ * du joueur et que les conditions de l'action (énergie, munitions, case cible) sont remplies.
  *
  * @author pawlus
  */

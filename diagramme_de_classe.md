@@ -1,203 +1,180 @@
-``` mermaid
+```mermaid
 ---
-    title: Jeu de combat sur plateau
+title: Jeu de combat sur plateau - Modèle Métier
 ---
 classDiagram
     direction TB
-    
-    namespace utils {
-    
-        class ModeleEcoutable{
-        <<interface>>
-        void ajouterEcouteur(EcouteurModele e)
-        void retraitEcouteur(EcouteurModele e)
-        }
-        
-        class AbstractModeleEcoutable{
-        <<absract>>
-        List~EcouteurModele~ ecouteurs
-        #void fireChangement()
-        }
-        
-        class EcouteurModele{
-        <<interface>>
-        void modeleMiseAJour(Object source)
-        }
-        
-        
+
+    class Jeu {
+        -Combattant[] joueurs
+        -Combattant courrant
+        -Grille plateau
+        -ConfigJeu config
+        +init() void
+        +estFini() boolean
+        +tour(Combattant courrant, Action a) void
+        +declencherExplosionBombe(Bombe b, Combattant c) void
     }
-    
-    ModeleEcoutable <|.. AbstractModeleEcoutable
-    AbstractModeleEcoutable -- "*" EcouteurModele
-    
-    
-    
-    
-    
-  
-    class ConfigJeu{
-		int degatsMine
-		int coutMine
-		int coutBombe
-		int coutBouclier
-		Ordre ordreDeJeu
-		Visibilitee visibiliteeExplosifs
+
+    class ConfigJeu {
+        -int taillePlateau
+        -int energieInitiale
+        -int degatsMine
+        -int degatsBombe
+        -int degatsTir
+        -int delaiBombe
+        -int porteeTir
+        -Ordre ordreDeJeu
+        -Visibilitee visibiliteExplosifs
     }
-  
-    class Jeu{
-		Combattant[] joueurs
-		Itterator~Combattant~ combattantsVivants
-        Combattant courrant
-		Grille plateau
-		bool estFini()
-		void tour(Combattant courrant, Action a)
-		void init()
-    }
-     
+
     class Grille {
-	    int taille
-		Element[][] elements
-	}
-    
+        -int taille
+        -Element[][] elements
+        +estValide(int x, int y) boolean
+        +getElement(int x, int y) Element
+        +setElement(int x, int y, Element e) void
+    }
+
     class Element {
-		-int x
+        <<abstract>>
+        -int x
         -int y
-		+void supprimer()
-	}
-    
+    }
+
     class Combattant {
-		String nom
-		int energie
-		int minesRestantes
-		int bombesRestantes
-		int tirsRestants
-		bool proteger
-		Statut etat
-	}
-    
+        -String nom
+        -int energie
+        -int minesRestantes
+        -int bombesRestantes
+        -int tirsRestants
+        -boolean estProtege
+        -Statut etat
+        +subirDegats(int degats) void
+    }
+
+    class Explosif {
+        <<interface>>
+        +getProprietaire() Combattant
+        +isVisibilite() boolean
+    }
+
+    class Mine {
+        -Combattant proprietaire
+        -boolean visibilite
+    }
+
+    class Bombe {
+        -int delai
+        +decrementerDelai() boolean
+    }
+
+    class PastilleEnergie {
+        -int quantite
+    }
+
+    class Mur {
+    }
+
     class Vide {
     }
-  
-	class Mur {
-	}
-  
-	class PastilleEnergie {
-        int quantite
-	}
-    
-    class Mine {
-		Combattant proprietaire
-		bool visibilité
-    }
-  
-    class Bombe {
-        int delai
-	}
-    
+
     class Action {
-        void +declancher()
+        <<interface>>
+        +declancher(Jeu jeu, Combattant combattant) void
     }
-    
-    class Tirer {
-        Direction direction
-    }
-    
+
     class Deplacement {
-        Orientation orientation
+        -Orientation orientation
     }
-    
+
+    class Tirer {
+        -Direction direction
+    }
+
     class Poser {
-		Orientation orientation
-		Explosif explosif
-	}
-    
-	class Explosif {
-	}
-  
-	class ActiverBouclier{
-	}
-  
-	class PasserLeTour{
-	}
-    
-    
-    
-    
-    
-    class TourDeCombattant{
-        Combattant c
-        Action a
-        void jouer()
+        -Orientation orientation
+        -Explosif explosif
     }
-    
-    
-    
-  
-	class Ordre{
+
+    class ActiverBouclier {
+    }
+
+    class PasserLeTour {
+    }
+
+    class TourDeCombattant {
+        -Jeu jeu
+        -Combattant combattant
+        -Action action
+        +jouer() void
+    }
+
+    class Ordre {
+        <<enumeration>>
         ALEATOIRE
         ORDONNEE
-	}
-  
-	class Visibilitee{
-		TOUS
-		PROPRIETAIRE
-	}
-  
-	class Statut{
+    }
+
+    class Visibilitee {
+        <<enumeration>>
+        TOUS
+        PROPRIETAIRE
+    }
+
+    class Statut {
+        <<enumeration>>
         VIVANT
         MORT
-	}
-  
-	class Direction {
+    }
+
+    class Direction {
+        <<enumeration>>
         HORIZONTAL
         VERTICAL
-	}
-    
-	class Orientation {
-		GAUCHE
-		DROIT
-		HAUT
-		BAS
-	}
-  
-	<<interface>> Action
-	<<interface>> Explosif
-  
-	<<abstract>> Poser
-	<<abstract>> Element
-  
-	<<enumeration>> Direction
-	<<enumeration>> Orientation
-	<<enumeration>> Ordre
-	<<enumeration>> Visibilitee
-  
+    }
+
+    class Orientation {
+        <<enumeration>>
+        NORD
+        NORD_EST
+        EST
+        SUD_EST
+        SUD
+        SUD_OUEST
+        OUEST
+        NORD_OUEST
+        +getDx() int
+        +getDy() int
+        +estCardinale() boolean
+    }
+
     Element <|-- Combattant
-    Element <|-- Vide 
+    Element <|-- Vide
     Element <|-- Mur
     Element <|-- Mine
     Element <|-- PastilleEnergie
-    Jeu --|> AbstractModeleEcoutable
-  
-	Mine <|-- Bombe
-  
-	Explosif <|.. Mine
-	Action <|.. Tirer
-	Action <|.. Deplacement
-	Action <|.. Poser
-	Action <|.. ActiverBouclier
-	Action <|.. PasserLeTour
-  
-	ConfigJeu "1" -- "1" Jeu
-	Combattant -- "1" Statut
-	ConfigJeu -- "1" Ordre
-	ConfigJeu -- "1" Visibilitee
-    Jeu -- "1" Grille
-	Jeu -- "*" Combattant
-	Poser "1" -- Explosif
-	Element "*" -- "1" Grille
-	Direction "1" -- Tirer
-	Orientation "1" -- Deplacement
-    TourDeCombattant -- "1" Combattant
-    TourDeCombattant -- "1" Action
+    Mine <|-- Bombe
+    Explosif <|.. Mine
+
+    Action <|.. Deplacement
+    Action <|.. Tirer
+    Action <|.. Poser
+    Action <|.. ActiverBouclier
+    Action <|.. PasserLeTour
+
+    Jeu --> "1" ConfigJeu
+    Jeu --> "1" Grille
+    Jeu --> "*" Combattant
     Jeu ..> TourDeCombattant
+    TourDeCombattant --> "1" Combattant
+    TourDeCombattant --> "1" Action
+    Grille --> "*" Element
+    Poser --> "1" Explosif
+    Poser --> "1" Orientation
+    Deplacement --> "1" Orientation
+    Tirer --> "1" Direction
+    Combattant --> "1" Statut
+    ConfigJeu --> "1" Ordre
+    ConfigJeu --> "1" Visibilitee
 ```

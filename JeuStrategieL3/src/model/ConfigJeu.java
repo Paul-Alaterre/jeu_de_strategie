@@ -5,6 +5,10 @@
 package model;
 
 /**
+ * Implémente le patron de conception Singleton afin de centraliser tous les paramètres
+ * de configuration d'une partie (dimensions de la grille, énergie initiale, coûts des actions,
+ * dégâts, portée des tirs, délai des bombes, ordre des tours et visibilité des explosifs).
+ * Garantit un point d'accès unique et cohérent à ces règles dans toute l'application.
  *
  * @author kakanou251@CAMPUS
  */

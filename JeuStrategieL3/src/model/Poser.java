@@ -5,6 +5,9 @@
 package model;
 
 /**
+ * Action permettant à un combattant de déposer un Explosif (Mine ou Bombe) sur l'une
+ * des 8 cases adjacentes (cardinales ou diagonales), à condition que la case cible soit Vide
+ * et que le combattant dispose des munitions et de l'énergie requises.
  *
  * @author kakanou251@CAMPUS
  */
@@ -26,6 +29,13 @@ public class Poser implements Action {
         return explosif;
     }
 
+    /**
+     * Vérifie la disponibilité de la case voisine et des munitions, déduit le coût en énergie,
+     * puis place une nouvelle instance de Bombe ou de Mine configurée selon la visibilité de la partie.
+     *
+     * @param jeu la partie en cours
+     * @param combattant le combattant qui pose l'explosif
+     */
     @Override
     public void declancher(Jeu jeu, Combattant combattant) {
         Grille plateau = jeu.getPlateau();

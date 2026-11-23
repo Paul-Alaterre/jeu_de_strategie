@@ -6,6 +6,7 @@ package model;
  */
 
 /**
+ * Énumération représentant l'état de vie d'un combattant (VIVANT ou MORT).
  *
  * @author kakanou251@CAMPUS
  */

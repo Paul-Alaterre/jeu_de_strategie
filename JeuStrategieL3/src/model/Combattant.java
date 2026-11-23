@@ -5,6 +5,9 @@
 package model;
 
 /**
+ * Représente un joueur (humain ou robot) sur le plateau avec ses caractéristiques
+ * (nom, niveau d'énergie, inventaire de mines/bombes/tirs, état du bouclier et statut VIVANT ou MORT).
+ * Passe automatiquement son statut à MORT lorsque son énergie tombe à zéro ou moins.
  *
  * @author kakanou251@CAMPUS
  */
@@ -103,6 +106,12 @@ public class Combattant extends Element {
     }
     
 
+    /**
+     * Inflige des dégâts au combattant en réduisant son énergie uniquement s'il est vivant
+     * et que son bouclier n'est pas activé.
+     *
+     * @param degats quantité d'énergie à retirer
+     */
     public void subirDegats(int degats) {
         if (!this.estProtege && this.etat == Statut.VIVANT) {
             this.setEnergie(this.energie - degats);

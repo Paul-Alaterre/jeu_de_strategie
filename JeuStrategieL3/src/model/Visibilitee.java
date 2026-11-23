@@ -5,6 +5,8 @@
 package model;
 
 /**
+ * Énumération définissant la règle de visibilité des explosifs sur la grille
+ * (visibles par TOUS les joueurs ou uniquement par leur PROPRIETAIRE).
  *
  * @author kakanou251@CAMPUS
  */

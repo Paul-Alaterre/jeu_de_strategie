@@ -10,6 +10,10 @@ import utils.observer.AbstractModeleEcoutable;
 import utils.observer.EcouteurModele;
 
 /**
+ * Classe centrale du modèle métier (écoutable au sens MVC) qui orchestre le déroulement
+ * d'une partie au tour par tour sur la grille. Elle gère le placement initial des combattants,
+ * l'exécution du tour du joueur courant, le compte à rebours et l'explosion en zone des bombes,
+ * le retrait des combattants morts de la grille ainsi que la détection de fin de partie.
  *
  * @author kakanou251@CAMPUS
  */
@@ -20,6 +24,13 @@ public class Jeu extends AbstractModeleEcoutable implements EcouteurModele {
     Grille plateau;
     ConfigJeu config;
 
+    /**
+     * Construit une nouvelle instance de jeu avec sa configuration, ses joueurs et son plateau.
+     *
+     * @param config configuration globale de la partie
+     * @param joueurs tableau des combattants participant à la partie
+     * @param plateau grille de jeu
+     */
     public Jeu(ConfigJeu config, Combattant[] joueurs, Grille plateau){
         this.joueurs = joueurs;
         this.config = config;
@@ -29,6 +40,10 @@ public class Jeu extends AbstractModeleEcoutable implements EcouteurModele {
         this.vivants = new Combattants(new ArrayList<>(Arrays.asList(joueurs))); 
     }
 
+    /**
+     * Initialise la partie en plaçant aléatoirement chaque combattant sur une case vide
+     * de la grille et en désignant le premier combattant courant via l'itérateur.
+     */
     public void init() {
         Random rnd = new Random();
         int taille = plateau.getTaille();
@@ -46,10 +61,24 @@ public class Jeu extends AbstractModeleEcoutable implements EcouteurModele {
         fireChangement();
     }
     
+    /**
+     * Indique si la partie est terminée (lorsqu'il reste au plus un combattant en vie).
+     *
+     * @return true si la partie est finie, false sinon
+     */
     public boolean estFini() {
         return !vivants.iterator().hasNext();
     }
     
+    /**
+     * Exécute un cycle complet de tour de jeu pour le combattant courant :
+     * désactive son bouclier du tour précédent, exécute son action via TourDeCombattant,
+     * met à jour le délai des bombes actives, retire du plateau les combattants morts,
+     * puis passe au combattant suivant via l'itérateur.
+     *
+     * @param courrant le combattant qui joue ce tour
+     * @param a l'action choisie par le combattant
+     */
     public void tour(Combattant courrant, Action a) {
         if (estFini()) {
             return;
@@ -76,6 +105,14 @@ public class Jeu extends AbstractModeleEcoutable implements EcouteurModele {
         fireChangement();
     }
 
+    /**
+     * Déclenche l'explosion en zone d'une bombe : retire la bombe du plateau et inflige
+     * les dégâts configurés au combattant éventuellement présent sur sa case ainsi qu'à
+     * tous les combattants situés sur les 8 cases adjacentes.
+     *
+     * @param bombe la bombe qui explose
+     * @param combattantSurCase combattant ayant marché sur la bombe (ou null si explosion à retardement)
+     */
     public void declencherExplosionBombe(Bombe bombe, Combattant combattantSurCase) {
         int bx = bombe.getX();
         int by = bombe.getY();
@@ -96,6 +133,10 @@ public class Jeu extends AbstractModeleEcoutable implements EcouteurModele {
         }
     }
 
+    /**
+     * Parcourt la grille pour recenser toutes les bombes actives, décrémente leur délai
+     * d'un tour et déclenche leur explosion si ce délai atteint zéro.
+     */
     private void gererDelaiBombes() {
         List<Bombe> bombes = new ArrayList<>();
         int taille = plateau.getTaille();
@@ -113,6 +154,9 @@ public class Jeu extends AbstractModeleEcoutable implements EcouteurModele {
         }
     }
 
+    /**
+     * Libère la case du plateau (en la remplaçant par Vide) pour tout combattant dont le statut est MORT.
+     */
     private void eliminerCombattantsMorts() {
         for (Combattant c : joueurs) {
             if (c.getEtat() == Statut.MORT) {

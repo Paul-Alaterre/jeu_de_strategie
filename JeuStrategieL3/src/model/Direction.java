@@ -5,6 +5,7 @@
 package model;
 
 /**
+ * Énumération définissant l'axe de propagation d'un tir (HORIZONTAL ou VERTICAL).
  *
  * @author kakanou251@CAMPUS
  */

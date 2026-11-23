@@ -5,6 +5,8 @@
 package model;
 
 /**
+ * Élément obstacle infranchissable sur la grille qui bloque à la fois
+ * le déplacement des combattants et la trajectoire des tirs.
  *
  * @author kakanou251@CAMPUS
  */

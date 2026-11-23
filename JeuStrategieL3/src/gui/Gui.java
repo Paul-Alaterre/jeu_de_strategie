@@ -19,6 +19,10 @@ import proxy.ProxyGrille;
 import strategy.*;
 
 /**
+ * Contrôleur et lanceur graphique principal de l'application Swing.
+ * Affiche la fenêtre de paramétrage (ConfigJeu), initialise la partie via les factories,
+ * et ouvre la fenêtre principale omnisciente ainsi qu'une fenêtre individuelle filtrée
+ * par ProxyGrille pour chaque joueur humain.
  *
  * @author pawlus
  */

@@ -5,6 +5,8 @@
 package model;
 
 /**
+ * Élément représentant une case libre sur la grille, sur laquelle un combattant
+ * peut se déplacer ou déposer un explosif.
  *
  * @author kakanou251@CAMPUS
  */

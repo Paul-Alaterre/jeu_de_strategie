@@ -7,6 +7,8 @@ package factory;
 import model.*;
 
 /**
+ * Fabrique simplifiant l'assemblage d'une nouvelle instance de Jeu à partir
+ * de la configuration globale et de la liste des combattants.
  *
  * @author pawlus
  */

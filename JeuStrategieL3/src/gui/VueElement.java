@@ -9,6 +9,8 @@ import javax.swing.*;
 import model.*;
 
 /**
+ * Composant graphique représentant une case individuelle de la grille.
+ * Dessine l'élément contenu (Combattant et son bouclier, Mur, PastilleEnergie, Bombe et son délai, Mine ou Vide).
  *
  * @author pawlus
  */

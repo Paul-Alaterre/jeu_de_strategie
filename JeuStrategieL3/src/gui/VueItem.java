@@ -7,6 +7,8 @@ package gui;
 import javax.swing.*;
 
 /**
+ * Composant graphique élémentaire affichant une paire clé/valeur (libellé et valeur dynamique)
+ * au sein de la VueInventaire d'un combattant.
  *
  * @author pawlus
  */
